@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-zone-bg: #0b0d0b;
+  --color-zone-panel: #141815;
+  --color-zone-line: #2c332d;
+  --color-zone-line-hi: #46524a;
+  --color-zone-text: #c6cfc4;
+  --color-zone-dim: #76837a;
+  --color-zone-acid: #a6cf4a;
+  --color-mark-dlc: #ff6b35;
+  --color-mark-ultimate: #f2c14e;
+  --color-mark-deluxe: #e04f4f;
+  --color-mark-preorder: #a97bea;
+  --color-mark-update: #4fa3d9;
+}
+
+body {
+  background-color: var(--color-zone-bg);
+  color: var(--color-zone-text);
+}
