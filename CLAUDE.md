@@ -44,6 +44,8 @@ Base-model attribution for weapons added by patches:
   GP37V2, Honta's Drahunka, Kora-1911, Night Stalker, Three-Line Rifle); they keep Game8 images,
   which have a baked-in background.
 - `Rifled Barrel` has no confirmed base model.
-- Sources disagree on the type of AKM-74U, Clusterfuck, Valik Lummox's AKM-74S, Gauss Gun and EM-1;
-  Game8 classification is the one kept.
+- Weapon type follows Game8, with one deliberate exception: the marksman platforms Mark 1 EMR,
+  VS Vintar, SVDM-2 and SVU-MK S-3 (and their variants Partner, Merc, Veteran, Lynx, Maximum, Whip)
+  are filed under DMR rather than Sniper Rifle. Sources also disagree on AKM-74U, Clusterfuck,
+  Valik Lummox's AKM-74S, Gauss Gun and EM-1, where Game8 is kept.
 - Grenades stay in `data.json` but are hidden in the UI (`HIDDEN_TYPES` in `src/weapons.ts`).
