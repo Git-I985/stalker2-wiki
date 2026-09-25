@@ -13,6 +13,10 @@
   --color-mark-deluxe: #e04f4f;
   --color-mark-preorder: #a97bea;
   --color-mark-update: #4fa3d9;
+  --color-rare-missable: #ff4d4d;
+  --color-rare-branch: #d98cff;
+  --color-rare-endgame: #ffb03a;
+  --color-rare-questline: #4fd9c1;
 }
 
 body {

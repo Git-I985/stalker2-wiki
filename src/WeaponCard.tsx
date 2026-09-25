@@ -1,14 +1,17 @@
+import { useTranslation } from 'react-i18next'
 import {
-  COLUMN_LABELS,
-  DEFAULT_MARKER_STYLE,
-  MARKER_STYLES,
+  NEUTRAL_CARD,
+  RARITY_STYLES,
+  badgeStyle,
+  isRarity,
+  strongestRarity,
   STAT_KEYS,
   STAT_MAX,
-  STAT_SHORT,
   VARIANTS_BY_BASE,
   differingStats,
   MAP_LOCATION_URL,
   hasTransparentImage,
+  kebab,
   type StatKey,
   type Weapon,
 } from './weapons'
@@ -20,22 +23,19 @@ type Props = {
   onToggle: (name: string) => void
 }
 
-function markerStyle(weapon: Weapon) {
-  if (!weapon.markers.length)
-    return { card: 'border-zone-line bg-zone-panel hover:border-zone-line-hi', badge: '' }
-  return MARKER_STYLES[weapon.markers[0]] ?? DEFAULT_MARKER_STYLE
-}
-
 export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
-  const variants = VARIANTS_BY_BASE.get(weapon.name) ?? []
-  const isObtained = obtained.has(weapon.name)
+  const { t } = useTranslation()
+  const variants = VARIANTS_BY_BASE.get(weapon.id) ?? []
+  const isObtained = obtained.has(weapon.id)
+  const rarity = strongestRarity(weapon.markers)
+  const cardStyle = rarity ? RARITY_STYLES[rarity].card : NEUTRAL_CARD
 
   return (
     <article
-      className={`mb-2 break-inside-avoid rounded-sm border p-2 transition-colors ${markerStyle(weapon).card}`}
+      className={`mb-2 break-inside-avoid rounded-sm border p-2 transition-colors ${cardStyle}`}
     >
       <div className={`relative transition-opacity ${isObtained ? 'opacity-40' : ''}`}>
-        <ObtainedDot name={weapon.name} obtained={isObtained} onToggle={onToggle} />
+        <ObtainedDot name={weapon.id} obtained={isObtained} onToggle={onToggle} />
         <img
           src={weapon.image}
           alt=""
@@ -48,13 +48,13 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
             target="_blank"
             rel="noreferrer"
             className="min-w-0 flex-1 truncate text-[13px] font-semibold text-zone-text hover:text-zone-acid hover:underline"
-            title={weapon.name}
+            title={t(`weapons.${weapon.id}`)}
           >
-            {weapon.name}
+            {t(`weapons.${weapon.id}`)}
           </a>
           <MapLink weapon={weapon} />
         </div>
-        <Markers weapon={weapon} />
+        <Badges weapon={weapon} />
 
         <dl className="mt-1.5 space-y-0.5 font-mono text-[10px]">
           {STAT_KEYS.map((key) => (
@@ -63,11 +63,11 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
         </dl>
 
         <footer className="mt-1.5 flex justify-between font-mono text-[10px] text-zone-dim">
-          <span className="truncate" title={weapon.caliber}>
-            {weapon.caliber === '-' ? '—' : weapon.caliber}
+          <span className="truncate" title={t(`calibers.${weapon.caliber}`)}>
+            {t(`calibers.${weapon.caliber}`)}
           </span>
           <span className={highlighted.has('weight') ? 'text-zone-acid' : ''}>
-            {weapon.weight} kg
+            {weapon.weight} {t('ui.weight-unit')}
           </span>
         </footer>
       </div>
@@ -75,15 +75,15 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
       {variants.length > 0 && (
         <>
           <p className="mt-2 mb-1 font-mono text-[9px] tracking-widest text-zone-dim uppercase">
-            Variations
+            {t('ui.variations')}
           </p>
           <ul className="space-y-1">
             {variants.map((variant) => (
               <VariantRow
-                key={variant.name}
+                key={variant.id}
                 variant={variant}
                 base={weapon}
-                obtained={obtained.has(variant.name)}
+                obtained={obtained.has(variant.id)}
                 onToggle={onToggle}
               />
             ))}
@@ -105,11 +105,17 @@ function VariantRow({
   obtained: boolean
   onToggle: (name: string) => void
 }) {
+  const { t } = useTranslation()
   const changes = differingStats(variant, base)
+  const rarity = strongestRarity(variant.markers)
 
   return (
-    <li className={`flex gap-1.5 transition-opacity ${obtained ? 'opacity-40' : ''}`}>
-      <ObtainedDot name={variant.name} obtained={obtained} onToggle={onToggle} inline />
+    <li
+      className={`flex gap-1.5 transition-opacity ${obtained ? 'opacity-40' : ''} ${
+        rarity ? `-ml-1 rounded-xs border-l-2 py-0.5 pr-1 pl-1 ${RARITY_STYLES[rarity].row}` : ''
+      }`}
+    >
+      <ObtainedDot name={variant.id} obtained={obtained} onToggle={onToggle} inline />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
           <a
@@ -117,16 +123,23 @@ function VariantRow({
             target="_blank"
             rel="noreferrer"
             className="min-w-0 flex-1 truncate text-[11px] text-zone-text hover:text-zone-acid hover:underline"
-            title={variant.name}
+            title={t(`weapons.${variant.id}`)}
           >
-            {variant.name}
+            {t(`weapons.${variant.id}`)}
           </a>
           <MapLink weapon={variant} />
         </div>
-        <Markers weapon={variant} />
+        <Badges weapon={variant} />
         {changes.length > 0 && (
           <p className="mt-0.5 font-mono text-[9px] text-zone-dim">
-            {changes.map((change) => `${change.label} ${change.value}`).join(' · ')}
+            {changes
+              .map(
+                (change) =>
+                  `${t(`ui.stat.${kebab(change.field)}`)} ${
+                    change.field === 'caliber' ? t(`calibers.${change.value}`) : change.value
+                  }`,
+              )
+              .join(' · ')}
           </p>
         )}
       </div>
@@ -145,11 +158,13 @@ function ObtainedDot({
   onToggle: (name: string) => void
   inline?: boolean
 }) {
+  const { t } = useTranslation()
+
   return (
     <button
       type="button"
       aria-pressed={obtained}
-      aria-label={`Mark ${name} as obtained`}
+      aria-label={t('ui.mark-obtained', { name: t(`weapons.${name}`) })}
       onClick={() => onToggle(name)}
       className={`grid size-4 shrink-0 cursor-pointer place-items-center rounded-full border text-[9px] leading-none ${
         inline ? 'mt-0.5' : 'absolute top-0 left-0 z-10 size-5 text-[11px]'
@@ -165,15 +180,19 @@ function ObtainedDot({
 }
 
 function MapLink({ weapon }: { weapon: Weapon }) {
+  const { t } = useTranslation()
+
   if (!weapon.mapLocationId) return null
+
+  const label = t('ui.show-on-map', { name: t(`weapons.${weapon.id}`) })
 
   return (
     <a
       href={`${MAP_LOCATION_URL}${weapon.mapLocationId}`}
       target="_blank"
       rel="noreferrer"
-      title={`Show ${weapon.name} on the Map Genie map`}
-      aria-label={`Show ${weapon.name} on the Map Genie map`}
+      title={label}
+      aria-label={label}
       className="shrink-0 text-zone-dim transition-colors hover:text-zone-acid"
     >
       <svg
@@ -193,18 +212,20 @@ function MapLink({ weapon }: { weapon: Weapon }) {
   )
 }
 
-function Markers({ weapon }: { weapon: Weapon }) {
+function Badges({ weapon }: { weapon: Weapon }) {
+  const { t } = useTranslation()
+
   if (!weapon.markers.length) return null
+
   return (
     <div className="mt-1 flex flex-wrap gap-1">
       {weapon.markers.map((marker) => (
         <span
           key={marker}
-          className={`rounded-xs px-1 py-px text-[9px] font-medium ${
-            (MARKER_STYLES[marker] ?? DEFAULT_MARKER_STYLE).badge
-          }`}
+          title={isRarity(marker) ? t(`markers.${marker}.hint`) : undefined}
+          className={`rounded-xs px-1 py-px text-[9px] font-medium ${badgeStyle(marker)}`}
         >
-          {marker}
+          {t(`markers.${marker}`)}
         </span>
       ))}
     </div>
@@ -220,10 +241,12 @@ function StatRow({
   value: number | null
   active: boolean
 }) {
+  const { t } = useTranslation()
+
   return (
     <div className="flex items-center gap-1.5">
-      <dt className="w-7 shrink-0 text-zone-dim" title={COLUMN_LABELS[statKey]}>
-        {STAT_SHORT[statKey]}
+      <dt className="w-7 shrink-0 text-zone-dim" title={t(`ui.column.${kebab(statKey)}`)}>
+        {t(`ui.stat.${kebab(statKey)}`)}
       </dt>
       <dd className="flex flex-1 items-center gap-1.5">
         <span className="h-1 flex-1 rounded-full bg-zone-line">

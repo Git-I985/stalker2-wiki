@@ -1,8 +1,14 @@
 import data from '../data.json'
 
+export type VariantOf = {
+  base: string
+  confidence: 'confirmed' | 'inferred'
+  source: string
+}
+
 export type Weapon = {
+  id: string
   type: string
-  name: string
   image: string
   link: string
   damage: number | null
@@ -12,13 +18,20 @@ export type Weapon = {
   weight: number
   caliber: string
   markers: string[]
-  variantOf: string | null
+  variantOf: VariantOf | null
   mapLocationId: string | null
 }
 
-const HIDDEN_TYPES = new Set(['Grenade'])
+// JSON widens `confidence` to `string`; the alias keeps the other fields structurally checked.
+type RawWeapon = Omit<Weapon, 'variantOf'> & {
+  variantOf: (Omit<VariantOf, 'confidence'> & { confidence: string }) | null
+}
 
-export const weapons: Weapon[] = data.filter((weapon) => !HIDDEN_TYPES.has(weapon.type))
+const HIDDEN_TYPES = new Set(['grenade'])
+
+export const weapons: Weapon[] = (data satisfies RawWeapon[] as Weapon[]).filter(
+  (weapon) => !HIDDEN_TYPES.has(weapon.type),
+)
 
 export const STAT_KEYS = ['damage', 'handiness', 'rateOfFire', 'accuracy'] as const
 
@@ -26,72 +39,75 @@ export type StatKey = (typeof STAT_KEYS)[number]
 
 export const STAT_MAX = 5
 
-export const STAT_SHORT: Record<StatKey, string> = {
-  damage: 'DMG',
-  handiness: 'HND',
-  rateOfFire: 'ROF',
-  accuracy: 'ACC',
+export function kebab(key: string) {
+  return key.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
-export const COLUMN_LABELS: Record<StatKey | 'weight' | 'name', string> = {
-  damage: 'Damage',
-  handiness: 'Handiness',
-  rateOfFire: 'Rate of fire',
-  accuracy: 'Accuracy',
-  weight: 'Weight',
-  name: 'Name',
+const EDITION_BADGES: Record<string, string> = {
+  'cost-of-hope': 'bg-mark-dlc/15 text-mark-dlc',
+  ultimate: 'bg-mark-ultimate/15 text-mark-ultimate',
+  deluxe: 'bg-mark-deluxe/15 text-mark-deluxe',
+  'pre-order': 'bg-mark-preorder/15 text-mark-preorder',
+  'update-2-0': 'bg-mark-update/15 text-mark-update',
 }
 
-export type MarkerStyle = { card: string; badge: string }
+export const RARITY_ORDER = ['missable', 'branch', 'endgame', 'questline'] as const
 
-export const MARKER_STYLES: Record<string, MarkerStyle> = {
-  'Cost of Hope': { card: 'border-mark-dlc/70 bg-mark-dlc/8 hover:border-mark-dlc', badge: 'bg-mark-dlc/15 text-mark-dlc' },
-  'Ultimate Ed.': {
-    card: 'border-mark-ultimate/70 bg-mark-ultimate/8 hover:border-mark-ultimate',
-    badge: 'bg-mark-ultimate/15 text-mark-ultimate',
+export type Rarity = (typeof RARITY_ORDER)[number]
+
+export const RARITY_STYLES: Record<Rarity, { card: string; row: string; badge: string }> = {
+  missable: {
+    card: 'border-rare-missable/70 bg-rare-missable/8 hover:border-rare-missable',
+    row: 'border-rare-missable/70 bg-rare-missable/8',
+    badge: 'bg-rare-missable/15 text-rare-missable',
   },
-  'Deluxe Ed.': {
-    card: 'border-mark-deluxe/70 bg-mark-deluxe/8 hover:border-mark-deluxe',
-    badge: 'bg-mark-deluxe/15 text-mark-deluxe',
+  branch: {
+    card: 'border-rare-branch/70 bg-rare-branch/8 hover:border-rare-branch',
+    row: 'border-rare-branch/70 bg-rare-branch/8',
+    badge: 'bg-rare-branch/15 text-rare-branch',
   },
-  'Pre-Order': {
-    card: 'border-mark-preorder/70 bg-mark-preorder/8 hover:border-mark-preorder',
-    badge: 'bg-mark-preorder/15 text-mark-preorder',
+  endgame: {
+    card: 'border-rare-endgame/70 bg-rare-endgame/8 hover:border-rare-endgame',
+    row: 'border-rare-endgame/70 bg-rare-endgame/8',
+    badge: 'bg-rare-endgame/15 text-rare-endgame',
   },
-  'Update 2.0': {
-    card: 'border-mark-update/70 bg-mark-update/8 hover:border-mark-update',
-    badge: 'bg-mark-update/15 text-mark-update',
+  questline: {
+    card: 'border-rare-questline/70 bg-rare-questline/8 hover:border-rare-questline',
+    row: 'border-rare-questline/70 bg-rare-questline/8',
+    badge: 'bg-rare-questline/15 text-rare-questline',
   },
 }
 
-export const DEFAULT_MARKER_STYLE: MarkerStyle = {
-  card: 'border-zone-dim/70 bg-zone-dim/8 hover:border-zone-dim',
-  badge: 'bg-zone-dim/15 text-zone-dim',
-}
+export const NEUTRAL_CARD = 'border-zone-line bg-zone-panel hover:border-zone-line-hi'
 
 export const VARIANTS_BY_BASE = new Map<string, Weapon[]>()
 for (const weapon of weapons) {
   if (weapon.variantOf) {
-    const siblings = VARIANTS_BY_BASE.get(weapon.variantOf) ?? []
+    const siblings = VARIANTS_BY_BASE.get(weapon.variantOf.base) ?? []
     siblings.push(weapon)
-    VARIANTS_BY_BASE.set(weapon.variantOf, siblings)
+    VARIANTS_BY_BASE.set(weapon.variantOf.base, siblings)
   }
 }
 
 export const BASE_WEAPONS = weapons.filter((weapon) => !weapon.variantOf)
 
 export function familySize(weapon: Weapon) {
-  return 1 + (VARIANTS_BY_BASE.get(weapon.name)?.length ?? 0)
+  return 1 + (VARIANTS_BY_BASE.get(weapon.id)?.length ?? 0)
 }
 
-export function differingStats(variant: Weapon, base: Weapon) {
-  const stats = STAT_KEYS.filter((key) => variant[key] !== base[key]).map((key) => ({
-    label: STAT_SHORT[key],
+export type StatChange = {
+  field: StatKey | 'weight' | 'caliber'
+  value: string
+}
+
+export function differingStats(variant: Weapon, base: Weapon): StatChange[] {
+  const changes: StatChange[] = STAT_KEYS.filter((key) => variant[key] !== base[key]).map((key) => ({
+    field: key,
     value: String(variant[key] ?? '—'),
   }))
-  if (variant.weight !== base.weight) stats.push({ label: 'KG', value: String(variant.weight) })
-  if (variant.caliber !== base.caliber) stats.push({ label: 'AMMO', value: variant.caliber })
-  return stats
+  if (variant.weight !== base.weight) changes.push({ field: 'weight', value: String(variant.weight) })
+  if (variant.caliber !== base.caliber) changes.push({ field: 'caliber', value: variant.caliber })
+  return changes
 }
 
 const countByType = new Map<string, number>()
@@ -118,4 +134,17 @@ export const CARD_COLUMN_WIDTH_REM = 14
 
 export function columnsFor(cardCount: number) {
   return Math.min(3, Math.max(1, Math.ceil(cardCount / 4)))
+}
+
+export function strongestRarity(markers: readonly string[]): Rarity | null {
+  return RARITY_ORDER.find((tag) => markers.includes(tag)) ?? null
+}
+
+export function isRarity(marker: string): marker is Rarity {
+  return (RARITY_ORDER as readonly string[]).includes(marker)
+}
+
+export function badgeStyle(marker: string) {
+  if (isRarity(marker)) return RARITY_STYLES[marker].badge
+  return EDITION_BADGES[marker] ?? 'bg-zone-dim/15 text-zone-dim'
 }

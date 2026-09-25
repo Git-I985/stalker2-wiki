@@ -10,12 +10,14 @@ type Props = {
   buttons: SortButton[]
   onReset: () => void
   active: boolean
+  sortLabel: string
+  resetLabel: string
 }
 
-export function SortBar({ buttons, onReset, active }: Props) {
+export function SortBar({ buttons, onReset, active, sortLabel, resetLabel }: Props) {
   return (
     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-      <span className="font-mono text-[10px] tracking-widest text-zone-dim uppercase">Sort</span>
+      <span className="font-mono text-[10px] tracking-widest text-zone-dim uppercase">{sortLabel}</span>
       {buttons.map(({ id, label, direction, index, toggle }) => (
         <button
           key={id}
@@ -42,7 +44,7 @@ export function SortBar({ buttons, onReset, active }: Props) {
         disabled={!active}
         className="cursor-pointer rounded-sm px-2 py-1 font-mono text-[11px] text-zone-dim hover:text-zone-text disabled:invisible"
       >
-        reset
+        {resetLabel}
       </button>
     </div>
   )
