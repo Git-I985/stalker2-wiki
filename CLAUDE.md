@@ -79,11 +79,11 @@ Base-model attribution for weapons added by patches:
 
 `missable` = gone for good if you leave the area or skip the body; `branch` = locked behind a story
 or faction decision, so one run cannot collect every option; `endgame` = only reachable at or after
-the end of the story; `questline` = needs a long chain of quests first. Tags come from the same
+the end of the story; `questline` = needs a multi-step chain of quests first, not a single side quest. Tags come from the same
 acquisition write-ups the data was built on: the Russian unique-weapon guide
 (https://steamcommunity.com/sharedfiles/filedetails/?id=3373713511) for the base game, and the
-Cost of Hope guides already listed above for the DLC. 26 of 100 weapons carry at least one tag;
-most of them are variants, so the highlight lands on the variant row rather than the card.
+Cost of Hope guides already listed above for the DLC. 23 of 100 weapons carry at least one tag; all of them are
+variants, so the highlight lands on the variant row rather than the card outline.
 
 ## Known gaps
 

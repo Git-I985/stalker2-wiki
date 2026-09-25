@@ -41,7 +41,6 @@
     "weight": 3.21,
     "caliber": "9-39",
     "markers": [
-      "questline",
       "cost-of-hope"
     ],
     "variantOf": {
@@ -1088,9 +1087,7 @@
     "accuracy": 3.5,
     "weight": 4.3,
     "caliber": "308",
-    "markers": [
-      "questline"
-    ],
+    "markers": [],
     "variantOf": {
       "base": "mark-1-emr",
       "confidence": "inferred",
@@ -1269,7 +1266,6 @@
     "weight": 5.15,
     "caliber": "12-70",
     "markers": [
-      "questline",
       "cost-of-hope"
     ],
     "variantOf": null,

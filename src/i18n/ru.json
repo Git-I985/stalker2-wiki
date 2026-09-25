@@ -22,7 +22,7 @@
   "markers.missable.hint": "Пропадает навсегда, если уйти из локации или не обыскать тело",
   "markers.pre-order": "Предзаказ",
   "markers.questline": "Цепочка квестов",
-  "markers.questline.hint": "Требует длинной цепочки заданий или действий",
+  "markers.questline.hint": "Требует цепочки из нескольких заданий, а не одного побочного квеста",
   "markers.ultimate": "Ultimate-издание",
   "markers.update-2-0": "Обновление 2.0",
   "types.assault-rifle": "Автоматы",

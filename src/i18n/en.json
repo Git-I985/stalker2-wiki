@@ -22,7 +22,7 @@
   "markers.missable.hint": "Permanently lost if you leave the area or skip the body",
   "markers.pre-order": "Pre-Order",
   "markers.questline": "Questline",
-  "markers.questline.hint": "Needs a long chain of quests or actions first",
+  "markers.questline.hint": "Needs a multi-step chain of quests first, not a single side quest",
   "markers.ultimate": "Ultimate Ed.",
   "markers.update-2-0": "Update 2.0",
   "types.assault-rifle": "Assault Rifle",
