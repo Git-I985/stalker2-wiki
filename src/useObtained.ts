@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import en from './i18n/en.json'
 
-const STORAGE_KEY = 'stalker2-obtained'
+const OBTAINED_KEY = 'stalker2-obtained'
+const MISSED_KEY = 'stalker2-missed'
+const HIDE_DONE_KEY = 'stalker2-hide-done'
+
+export type Status = 'obtained' | 'missed'
+
+export type Progress = Record<Status, ReadonlySet<string>>
 
 // Entries used to be weapon names; map any leftovers onto ids so saved progress survives.
 const ID_BY_NAME = new Map(
@@ -10,9 +16,9 @@ const ID_BY_NAME = new Map(
     .map(([key, name]) => [name, key.slice('weapons.'.length)]),
 )
 
-function readStored(): string[] {
+function readStored(key: string): string[] {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    const raw = JSON.parse(localStorage.getItem(key) ?? '[]')
     if (!Array.isArray(raw)) return []
     return raw.filter((item) => typeof item === 'string').map((item) => ID_BY_NAME.get(item) ?? item)
   } catch {
@@ -20,28 +26,61 @@ function readStored(): string[] {
   }
 }
 
-function writeStored(names: string[]) {
+function writeStored(key: string, value: unknown) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(names))
+    localStorage.setItem(key, JSON.stringify(value))
   } catch {
     return
   }
 }
 
+function readFlag(key: string) {
+  try {
+    return localStorage.getItem(key) === 'true'
+  } catch {
+    return false
+  }
+}
+
+export function isDone(progress: Progress, id: string) {
+  return progress.obtained.has(id) || progress.missed.has(id)
+}
+
 export function useObtained() {
-  const [obtained, setObtained] = useState(() => new Set(readStored()))
+  const [progress, setProgress] = useState<Progress>(() => {
+    const obtained = new Set(readStored(OBTAINED_KEY))
+    const missed = new Set(readStored(MISSED_KEY).filter((id) => !obtained.has(id)))
+    return { obtained, missed }
+  })
 
   useEffect(() => {
-    writeStored([...obtained])
-  }, [obtained])
+    writeStored(OBTAINED_KEY, [...progress.obtained])
+  }, [progress.obtained])
 
-  const toggle = useCallback((name: string) => {
-    setObtained((current) => {
-      const next = new Set(current)
-      if (!next.delete(name)) next.add(name)
-      return next
+  useEffect(() => {
+    writeStored(MISSED_KEY, [...progress.missed])
+  }, [progress.missed])
+
+  const toggle = useCallback((id: string, status: Status) => {
+    setProgress((current) => {
+      const obtained = new Set(current.obtained)
+      const missed = new Set(current.missed)
+      const [target, other] = status === 'obtained' ? [obtained, missed] : [missed, obtained]
+      if (!target.delete(id)) target.add(id)
+      other.delete(id)
+      return { obtained, missed }
     })
   }, [])
 
-  return { obtained, toggle }
+  return { progress, toggle }
+}
+
+export function useHideDone() {
+  const [hideDone, setHideDone] = useState(() => readFlag(HIDE_DONE_KEY))
+
+  useEffect(() => {
+    writeStored(HIDE_DONE_KEY, hideDone)
+  }, [hideDone])
+
+  return [hideDone, setHideDone] as const
 }

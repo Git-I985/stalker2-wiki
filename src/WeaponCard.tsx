@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { QuestWindowButton } from './QuestWindow'
+import { isDone, type Progress, type Status } from './useObtained'
 import {
   NEUTRAL_CARD,
   RARITY_STYLES,
@@ -7,7 +9,6 @@ import {
   strongestRarity,
   STAT_KEYS,
   STAT_MAX,
-  VARIANTS_BY_BASE,
   differingStats,
   MAP_LOCATION_URL,
   hasTransparentImage,
@@ -16,17 +17,19 @@ import {
   type Weapon,
 } from './weapons'
 
+type Toggle = (id: string, status: Status) => void
+
 type Props = {
   weapon: Weapon
-  obtained: ReadonlySet<string>
+  variants: readonly Weapon[]
+  progress: Progress
   highlighted: ReadonlySet<string>
-  onToggle: (name: string) => void
+  onToggle: Toggle
 }
 
-export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
+export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }: Props) {
   const { t } = useTranslation()
-  const variants = VARIANTS_BY_BASE.get(weapon.id) ?? []
-  const isObtained = obtained.has(weapon.id)
+  const done = isDone(progress, weapon.id)
   const rarity = strongestRarity(weapon.markers)
   const cardStyle = rarity ? RARITY_STYLES[rarity].card : NEUTRAL_CARD
 
@@ -34,8 +37,8 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
     <article
       className={`mb-2 break-inside-avoid rounded-sm border p-2 transition-colors ${cardStyle}`}
     >
-      <div className={`relative transition-opacity ${isObtained ? 'opacity-40' : ''}`}>
-        <ObtainedDot name={weapon.id} obtained={isObtained} onToggle={onToggle} />
+      <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
+        <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} />
         <img
           src={weapon.image}
           alt=""
@@ -47,14 +50,18 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
             href={weapon.link}
             target="_blank"
             rel="noreferrer"
-            className="min-w-0 flex-1 truncate text-[13px] font-semibold text-zone-text hover:text-zone-acid hover:underline"
+            className={`min-w-0 flex-1 truncate text-[13px] font-semibold text-zone-text hover:text-zone-acid hover:underline ${
+              progress.missed.has(weapon.id) ? 'line-through' : ''
+            }`}
             title={t(`weapons.${weapon.id}`)}
           >
             {t(`weapons.${weapon.id}`)}
           </a>
+          <QuestWindowButton weapon={weapon} />
           <MapLink weapon={weapon} />
         </div>
         <Badges weapon={weapon} />
+        <HowToObtain weapon={weapon} className="mt-1 text-[10px]" />
 
         <dl className="mt-1.5 space-y-0.5 font-mono text-[10px]">
           {STAT_KEYS.map((key) => (
@@ -83,7 +90,7 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
                 key={variant.id}
                 variant={variant}
                 base={weapon}
-                obtained={obtained.has(variant.id)}
+                progress={progress}
                 onToggle={onToggle}
               />
             ))}
@@ -97,13 +104,13 @@ export function WeaponCard({ weapon, obtained, highlighted, onToggle }: Props) {
 function VariantRow({
   variant,
   base,
-  obtained,
+  progress,
   onToggle,
 }: {
   variant: Weapon
   base: Weapon
-  obtained: boolean
-  onToggle: (name: string) => void
+  progress: Progress
+  onToggle: Toggle
 }) {
   const { t } = useTranslation()
   const changes = differingStats(variant, base)
@@ -111,22 +118,25 @@ function VariantRow({
 
   return (
     <li
-      className={`flex gap-1.5 transition-opacity ${obtained ? 'opacity-40' : ''} ${
+      className={`flex gap-1.5 transition-opacity ${isDone(progress, variant.id) ? 'opacity-40' : ''} ${
         rarity ? `-ml-1 rounded-xs border-l-2 py-0.5 pr-1 pl-1 ${RARITY_STYLES[rarity].row}` : ''
       }`}
     >
-      <ObtainedDot name={variant.id} obtained={obtained} onToggle={onToggle} inline />
+      <StatusDots id={variant.id} progress={progress} onToggle={onToggle} inline />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
           <a
             href={variant.link}
             target="_blank"
             rel="noreferrer"
-            className="min-w-0 flex-1 truncate text-[11px] text-zone-text hover:text-zone-acid hover:underline"
+            className={`min-w-0 flex-1 truncate text-[11px] text-zone-text hover:text-zone-acid hover:underline ${
+              progress.missed.has(variant.id) ? 'line-through' : ''
+            }`}
             title={t(`weapons.${variant.id}`)}
           >
             {t(`weapons.${variant.id}`)}
           </a>
+          <QuestWindowButton weapon={variant} />
           <MapLink weapon={variant} />
         </div>
         <Badges weapon={variant} />
@@ -142,40 +152,64 @@ function VariantRow({
               .join(' · ')}
           </p>
         )}
+        <HowToObtain weapon={variant} className="mt-0.5 text-[9px]" />
       </div>
     </li>
   )
 }
 
-function ObtainedDot({
-  name,
-  obtained,
+const STATUS_DOTS: Record<Status, { glyph: string; label: string; on: string; off: string }> = {
+  obtained: {
+    glyph: '✓',
+    label: 'ui.mark-obtained',
+    on: 'border-zone-acid bg-zone-acid text-zone-bg',
+    off: 'hover:border-zone-acid hover:text-zone-acid',
+  },
+  missed: {
+    glyph: '✕',
+    label: 'ui.mark-missed',
+    on: 'border-rare-missable bg-rare-missable text-zone-bg',
+    off: 'hover:border-rare-missable hover:text-rare-missable',
+  },
+}
+
+function StatusDots({
+  id,
+  progress,
   onToggle,
   inline,
 }: {
-  name: string
-  obtained: boolean
-  onToggle: (name: string) => void
+  id: string
+  progress: Progress
+  onToggle: Toggle
   inline?: boolean
 }) {
   const { t } = useTranslation()
 
   return (
-    <button
-      type="button"
-      aria-pressed={obtained}
-      aria-label={t('ui.mark-obtained', { name: t(`weapons.${name}`) })}
-      onClick={() => onToggle(name)}
-      className={`grid size-4 shrink-0 cursor-pointer place-items-center rounded-full border text-[9px] leading-none ${
-        inline ? 'mt-0.5' : 'absolute top-0 left-0 z-10 size-5 text-[11px]'
-      } ${
-        obtained
-          ? 'border-zone-acid bg-zone-acid text-zone-bg'
-          : 'border-zone-dim/60 bg-zone-bg/70 text-transparent hover:border-zone-acid'
-      }`}
+    <div
+      className={`flex shrink-0 gap-0.5 ${inline ? 'mt-0.5 flex-col' : 'absolute top-0 left-0 z-10'}`}
     >
-      ✓
-    </button>
+      {(Object.keys(STATUS_DOTS) as Status[]).map((status) => {
+        const dot = STATUS_DOTS[status]
+        const active = progress[status].has(id)
+        return (
+          <button
+            key={status}
+            type="button"
+            aria-pressed={active}
+            aria-label={t(dot.label, { name: t(`weapons.${id}`) })}
+            title={t(dot.label, { name: t(`weapons.${id}`) })}
+            onClick={() => onToggle(id, status)}
+            className={`grid shrink-0 cursor-pointer place-items-center rounded-full border leading-none ${
+              inline ? 'size-4 text-[9px]' : 'size-5 text-[11px]'
+            } ${active ? dot.on : `border-zone-dim/60 bg-zone-bg/70 text-zone-dim/40 ${dot.off}`}`}
+          >
+            {dot.glyph}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
@@ -230,6 +264,15 @@ function Badges({ weapon }: { weapon: Weapon }) {
       ))}
     </div>
   )
+}
+
+function HowToObtain({ weapon, className }: { weapon: Weapon; className: string }) {
+  const { t, i18n } = useTranslation()
+  const key = `obtain.${weapon.id}`
+
+  if (!i18n.exists(key)) return null
+
+  return <p className={`leading-snug text-zone-dim ${className}`}>{t(key)}</p>
 }
 
 function StatRow({

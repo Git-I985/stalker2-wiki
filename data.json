@@ -12,7 +12,8 @@
     "caliber": "5-45-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "akm-74u",
@@ -27,7 +28,8 @@
     "caliber": "5-45-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "akm-9b",
@@ -48,7 +50,8 @@
       "confidence": "inferred",
       "source": "keengamer: customized 9x39mm AK-based rifle"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "apsb",
@@ -63,7 +66,8 @@
     "caliber": "9-18",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "ar416",
@@ -78,7 +82,8 @@
     "caliber": "5-56-45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "ar416-monolith",
@@ -99,7 +104,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Monolith (AR416)"
     },
-    "mapLocationId": "413840"
+    "mapLocationId": "413840",
+    "questWindow": null
   },
   {
     "id": "arev",
@@ -116,7 +122,8 @@
       "update-2-0"
     ],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "as-lavina",
@@ -131,7 +138,8 @@
     "caliber": "9-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "beast",
@@ -145,14 +153,19 @@
     "weight": 10.3,
     "caliber": "5-45-39",
     "markers": [
-      "branch"
+      "branch",
+      "endgame"
     ],
     "variantOf": {
       "base": "rpm-74",
       "confidence": "inferred",
       "source": "fextralife stats match RPM-74 except penetration"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "e14-mq02",
+      "to": "e14-mq02"
+    }
   },
   {
     "id": "boomstick",
@@ -167,7 +180,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "buket-s-2",
@@ -182,7 +196,8 @@
     "caliber": "9-18",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "cavalier",
@@ -201,7 +216,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: M701 Cavalier"
     },
-    "mapLocationId": "420515"
+    "mapLocationId": "420515",
+    "questWindow": null
   },
   {
     "id": "clapper",
@@ -223,7 +239,11 @@
       "confidence": "confirmed",
       "source": "keengamer: customized M860 Cracker shotgun"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "coh-destructive-power-of-the-mind",
+      "to": "coh-destructive-power-of-the-mind"
+    }
   },
   {
     "id": "clusterfuck",
@@ -236,13 +256,16 @@
     "accuracy": 4,
     "weight": 4.3,
     "caliber": "5-56-45",
-    "markers": [],
+    "markers": [
+      "questline"
+    ],
     "variantOf": {
       "base": "ar416",
       "confidence": "confirmed",
       "source": "mapgenie: sniper rifle variant of the AR416"
     },
-    "mapLocationId": "415588"
+    "mapLocationId": "415588",
+    "questWindow": null
   },
   {
     "id": "combatant",
@@ -261,7 +284,11 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to AKM-74S"
     },
-    "mapLocationId": "415778"
+    "mapLocationId": "415778",
+    "questWindow": {
+      "from": "e03-mq06",
+      "to": "e03-mq06"
+    }
   },
   {
     "id": "deadeye",
@@ -280,7 +307,11 @@
       "confidence": "confirmed",
       "source": "mapgenie: unique UDP Compact"
     },
-    "mapLocationId": "415416"
+    "mapLocationId": "415416",
+    "questWindow": {
+      "from": "e05-mq03",
+      "to": "e05-mq03"
+    }
   },
   {
     "id": "decider",
@@ -301,7 +332,8 @@
       "confidence": "confirmed",
       "source": "fextralife + stalker fandom: unique variant of the Fora-221"
     },
-    "mapLocationId": "414870"
+    "mapLocationId": "414870",
+    "questWindow": null
   },
   {
     "id": "dnipro",
@@ -316,7 +348,8 @@
     "caliber": "5-45-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "drowned",
@@ -337,7 +370,8 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to AKM-74S"
     },
-    "mapLocationId": "413970"
+    "mapLocationId": "413970",
+    "questWindow": null
   },
   {
     "id": "em-1",
@@ -359,7 +393,11 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to Gauss Gun"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "e16-mq01",
+      "to": "e16-mq03"
+    }
   },
   {
     "id": "encourage",
@@ -373,14 +411,19 @@
     "weight": 1.1,
     "caliber": "9-18",
     "markers": [
-      "branch"
+      "branch",
+      "endgame"
     ],
     "variantOf": {
       "base": "apsb",
       "confidence": "inferred",
       "source": "fextralife stats match APSB except damage"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "e14-mq02",
+      "to": "e14-mq02"
+    }
   },
   {
     "id": "f-1-grenade",
@@ -395,7 +438,8 @@
     "caliber": "none",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "fora-221",
@@ -410,7 +454,8 @@
     "caliber": "5-45-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "fora-230",
@@ -427,7 +472,8 @@
       "update-2-0"
     ],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "freedoms-bounty",
@@ -451,7 +497,8 @@
       "confidence": "confirmed",
       "source": "keengamer: unique version of the Kharod"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "gambit",
@@ -470,7 +517,11 @@
       "confidence": "confirmed",
       "source": "mapgenie: custom UDP pistol using 9x19"
     },
-    "mapLocationId": "417336"
+    "mapLocationId": "417336",
+    "questWindow": {
+      "from": "e06-mq01-c01",
+      "to": "e06-mq01-c01"
+    }
   },
   {
     "id": "gangster",
@@ -489,7 +540,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: unique version of the M10 Gordon"
     },
-    "mapLocationId": "416908"
+    "mapLocationId": "416908",
+    "questWindow": null
   },
   {
     "id": "gauss-gun",
@@ -504,7 +556,8 @@
     "caliber": "batteries",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "glutton",
@@ -523,7 +576,8 @@
       "confidence": "confirmed",
       "source": "mapgenie + video: unique RPM-74"
     },
-    "mapLocationId": "414126"
+    "mapLocationId": "414126",
+    "questWindow": null
   },
   {
     "id": "gp37",
@@ -538,7 +592,8 @@
     "caliber": "5-56-45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "gp37v2",
@@ -551,13 +606,16 @@
     "accuracy": 4.2,
     "weight": 4.36,
     "caliber": "5-56-45",
-    "markers": [],
+    "markers": [
+      "questline"
+    ],
     "variantOf": {
       "base": "gp37",
       "confidence": "inferred",
       "source": "naming; no textual source found"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "gp3a",
@@ -574,7 +632,8 @@
       "update-2-0"
     ],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "grom-s-14",
@@ -589,7 +648,8 @@
     "caliber": "9-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "grom-s-15",
@@ -608,7 +668,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: unique version of the Grom S-14"
     },
-    "mapLocationId": "415432"
+    "mapLocationId": "415432",
+    "questWindow": null
   },
   {
     "id": "guardian",
@@ -630,7 +691,11 @@
       "confidence": "confirmed",
       "source": "keengamer: customized Saiga D-12 shotgun"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "coh-price-of-a-miracle",
+      "to": "coh-price-of-a-miracle"
+    }
   },
   {
     "id": "hontas-drahunka",
@@ -651,7 +716,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Honta's Drahunka (Three-Line Rifle)"
     },
-    "mapLocationId": "503469"
+    "mapLocationId": "503469",
+    "questWindow": null
   },
   {
     "id": "hunter",
@@ -672,7 +738,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Hunter (M701)"
     },
-    "mapLocationId": "472528"
+    "mapLocationId": "472528",
+    "questWindow": null
   },
   {
     "id": "integral-a",
@@ -687,7 +754,8 @@
     "caliber": "9-19",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "jagerblick",
@@ -708,7 +776,8 @@
       "confidence": "confirmed",
       "source": "keengamer: heavily modified ARev"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "justice",
@@ -731,7 +800,11 @@
       "confidence": "confirmed",
       "source": "keengamer: unique version of the SIC/SKP"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "coh-shadows-of-the-past",
+      "to": "coh-shadows-of-the-past"
+    }
   },
   {
     "id": "kharod",
@@ -746,7 +819,8 @@
     "caliber": "5-56-45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "kora-1911",
@@ -761,7 +835,8 @@
     "caliber": "45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "labyrinth-iv",
@@ -783,7 +858,11 @@
       "confidence": "confirmed",
       "source": "unique weapons video index: Labyrinth IV - PTM"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "e15-mq03",
+      "to": "e15-mq03"
+    }
   },
   {
     "id": "leichtfuchs",
@@ -806,7 +885,11 @@
       "confidence": "confirmed",
       "source": "keengamer: unique ARev"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "coh-status-quo",
+      "to": "coh-status-quo"
+    }
   },
   {
     "id": "luftgarde",
@@ -828,7 +911,8 @@
       "confidence": "confirmed",
       "source": "keengamer: unique GP3A variant"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "lullaby",
@@ -849,7 +933,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Lullaby (Fora-221)"
     },
-    "mapLocationId": "417337"
+    "mapLocationId": "417337",
+    "questWindow": null
   },
   {
     "id": "lynx",
@@ -868,7 +953,11 @@
       "confidence": "inferred",
       "source": "fextralife stats match SVDM-2 except penetration/range"
     },
-    "mapLocationId": "415777"
+    "mapLocationId": "415777",
+    "questWindow": {
+      "from": "e04-mq01",
+      "to": "e04-mq01"
+    }
   },
   {
     "id": "m10-gordon",
@@ -883,7 +972,8 @@
     "caliber": "45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "m701-super",
@@ -898,7 +988,8 @@
     "caliber": "308",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "m860-cracker",
@@ -913,7 +1004,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "m860-monolith",
@@ -934,7 +1026,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Monolith (M860)"
     },
-    "mapLocationId": "472537"
+    "mapLocationId": "472537",
+    "questWindow": null
   },
   {
     "id": "margach-d-12mt",
@@ -955,7 +1048,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Margach D-12MT (Saiga D-12)"
     },
-    "mapLocationId": "472527"
+    "mapLocationId": "472527",
+    "questWindow": null
   },
   {
     "id": "mark-1-emr",
@@ -970,7 +1064,8 @@
     "caliber": "308",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "maximum",
@@ -992,7 +1087,8 @@
       "confidence": "confirmed",
       "source": "keengamer: unique SVU-MK S-3 configuration"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "merc",
@@ -1005,13 +1101,20 @@
     "accuracy": 5,
     "weight": 3.2,
     "caliber": "9-39",
-    "markers": [],
+    "markers": [
+      "missable",
+      "branch"
+    ],
     "variantOf": {
       "base": "vs-vintar",
       "confidence": "confirmed",
       "source": "mapgenie: Merc (VS Vintar)"
     },
-    "mapLocationId": "417165"
+    "mapLocationId": "417165",
+    "questWindow": {
+      "from": "e07-mq02",
+      "to": "e07-mq03"
+    }
   },
   {
     "id": "model-competitor",
@@ -1032,7 +1135,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Model Competitor (Rhino)"
     },
-    "mapLocationId": "472524"
+    "mapLocationId": "472524",
+    "questWindow": null
   },
   {
     "id": "mriya",
@@ -1055,7 +1159,8 @@
       "confidence": "confirmed",
       "source": "keengamer: customized GP3A/G3"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "night-stalker",
@@ -1074,7 +1179,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Night Stalker (Kora-1911)"
     },
-    "mapLocationId": "463953"
+    "mapLocationId": "463953",
+    "questWindow": null
   },
   {
     "id": "partner",
@@ -1087,13 +1193,16 @@
     "accuracy": 3.5,
     "weight": 4.3,
     "caliber": "308",
-    "markers": [],
+    "markers": [
+      "missable"
+    ],
     "variantOf": {
       "base": "mark-1-emr",
       "confidence": "inferred",
       "source": "fextralife stats identical to Mark I EMR"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "predator",
@@ -1112,7 +1221,8 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to M860 Cracker"
     },
-    "mapLocationId": "414163"
+    "mapLocationId": "414163",
+    "questWindow": null
   },
   {
     "id": "ptm",
@@ -1127,7 +1237,8 @@
     "caliber": "9-18",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "ptm-monolith",
@@ -1148,7 +1259,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Monolith (PTM)"
     },
-    "mapLocationId": "412921"
+    "mapLocationId": "412921",
+    "questWindow": null
   },
   {
     "id": "ram-2",
@@ -1163,7 +1275,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "rat-killer",
@@ -1182,7 +1295,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Rat Killer (Zubr-19)"
     },
-    "mapLocationId": "418716"
+    "mapLocationId": "418716",
+    "questWindow": null
   },
   {
     "id": "reyka",
@@ -1201,7 +1315,8 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to Toz-34"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "rgd-5-grenade",
@@ -1216,7 +1331,8 @@
     "caliber": "none",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "rhino",
@@ -1231,7 +1347,8 @@
     "caliber": "9-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "riemann",
@@ -1252,7 +1369,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Riemann (Integral-A)"
     },
-    "mapLocationId": "416607"
+    "mapLocationId": "416607",
+    "questWindow": null
   },
   {
     "id": "rifled-barrel",
@@ -1269,7 +1387,8 @@
       "cost-of-hope"
     ],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "rpg-7u",
@@ -1284,7 +1403,8 @@
     "caliber": "pg-7v",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "rpm-74",
@@ -1299,7 +1419,8 @@
     "caliber": "7-62-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "sa-u-gabion",
@@ -1320,7 +1441,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: SA-U Gabion (AS Lavina)"
     },
-    "mapLocationId": "415402"
+    "mapLocationId": "415402",
+    "questWindow": null
   },
   {
     "id": "saiga-d-12",
@@ -1335,7 +1457,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "self-loading-infantry-carbine-sic",
@@ -1352,7 +1475,8 @@
       "update-2-0"
     ],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "shahs-mate",
@@ -1366,14 +1490,15 @@
     "weight": 2.65,
     "caliber": "9-19",
     "markers": [
-      "questline"
+      "branch"
     ],
     "variantOf": {
       "base": "viper-5",
       "confidence": "confirmed",
       "source": "unique weapons video index: Shah's Mate - Viper 5"
     },
-    "mapLocationId": "414078"
+    "mapLocationId": "414078",
+    "questWindow": null
   },
   {
     "id": "skifs-pistol",
@@ -1392,7 +1517,8 @@
       "confidence": "confirmed",
       "source": "game8 best weapons: this unique PTM variant"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "sledgehammer",
@@ -1413,7 +1539,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Unique SPSA-14"
     },
-    "mapLocationId": "417370"
+    "mapLocationId": "417370",
+    "questWindow": null
   },
   {
     "id": "sofmod",
@@ -1432,7 +1559,8 @@
       "confidence": "inferred",
       "source": "fextralife stats match AR416 except range"
     },
-    "mapLocationId": "413819"
+    "mapLocationId": "413819",
+    "questWindow": null
   },
   {
     "id": "sotnyk",
@@ -1446,6 +1574,7 @@
     "weight": 4.7,
     "caliber": "5-45-39",
     "markers": [
+      "branch",
       "endgame"
     ],
     "variantOf": {
@@ -1453,7 +1582,11 @@
       "confidence": "inferred",
       "source": "fextralife stats match Dnipro except penetration/range"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "e14-mq02",
+      "to": "e15-mq03"
+    }
   },
   {
     "id": "special",
@@ -1472,7 +1605,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: named AK-74U"
     },
-    "mapLocationId": "417157"
+    "mapLocationId": "417157",
+    "questWindow": null
   },
   {
     "id": "spitfire",
@@ -1491,7 +1625,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: unique variant of the AKM-74U"
     },
-    "mapLocationId": "420106"
+    "mapLocationId": "420106",
+    "questWindow": null
   },
   {
     "id": "spitter",
@@ -1504,15 +1639,14 @@
     "accuracy": 3.6,
     "weight": 2.1,
     "caliber": "9-18",
-    "markers": [
-      "questline"
-    ],
+    "markers": [],
     "variantOf": {
       "base": "buket-s-2",
       "confidence": "inferred",
       "source": "fextralife stats identical to Buket S-2"
     },
-    "mapLocationId": "412750"
+    "mapLocationId": "412750",
+    "questWindow": null
   },
   {
     "id": "spsa-14",
@@ -1527,7 +1661,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "strangers-rifle",
@@ -1551,7 +1686,8 @@
       "confidence": "confirmed",
       "source": "keengamer: a unique Dnipro"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "svdm-2",
@@ -1566,7 +1702,8 @@
     "caliber": "7-62-54",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "svu-mk-s-3",
@@ -1581,7 +1718,8 @@
     "caliber": "7-62-54",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "texan",
@@ -1600,7 +1738,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Texan (RAM-2)"
     },
-    "mapLocationId": "414730"
+    "mapLocationId": "414730",
+    "questWindow": null
   },
   {
     "id": "three-line-rifle",
@@ -1615,7 +1754,8 @@
     "caliber": "7-62-54",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "toz-34",
@@ -1630,7 +1770,8 @@
     "caliber": "12-70",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "trophy",
@@ -1649,7 +1790,8 @@
       "confidence": "inferred",
       "source": "fextralife stats identical to AS Lavina"
     },
-    "mapLocationId": "415400"
+    "mapLocationId": "415400",
+    "questWindow": null
   },
   {
     "id": "udp-compact",
@@ -1664,7 +1806,8 @@
     "caliber": "45",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "unknown-stalkers-ar416",
@@ -1677,15 +1820,14 @@
     "accuracy": 3.9,
     "weight": 4.7,
     "caliber": "5-56-45",
-    "markers": [
-      "branch"
-    ],
+    "markers": [],
     "variantOf": {
       "base": "ar416",
       "confidence": "confirmed",
       "source": "mapgenie unique weapons"
     },
-    "mapLocationId": "413895"
+    "mapLocationId": "413895",
+    "questWindow": null
   },
   {
     "id": "valik-lummoxs-akm-74s",
@@ -1704,7 +1846,8 @@
       "confidence": "confirmed",
       "source": "mapgenie unique weapons"
     },
-    "mapLocationId": "412385"
+    "mapLocationId": "412385",
+    "questWindow": null
   },
   {
     "id": "veteran",
@@ -1726,7 +1869,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Veteran (VS Vintar)"
     },
-    "mapLocationId": "414140"
+    "mapLocationId": "414140",
+    "questWindow": null
   },
   {
     "id": "viper-monolith",
@@ -1747,7 +1891,8 @@
       "confidence": "confirmed",
       "source": "mapgenie: Monolith (Viper)"
     },
-    "mapLocationId": "412864"
+    "mapLocationId": "412864",
+    "questWindow": null
   },
   {
     "id": "viper-5",
@@ -1762,7 +1907,8 @@
     "caliber": "9-19",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "vs-vintar",
@@ -1777,7 +1923,8 @@
     "caliber": "9-39",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   },
   {
     "id": "warszawa",
@@ -1799,7 +1946,11 @@
       "confidence": "confirmed",
       "source": "keengamer: unique ARev"
     },
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": {
+      "from": "coh-destructive-power-of-the-mind",
+      "to": "coh-destructive-power-of-the-mind"
+    }
   },
   {
     "id": "whip",
@@ -1812,13 +1963,19 @@
     "accuracy": 4.3,
     "weight": 4.4,
     "caliber": "7-62-54",
-    "markers": [],
+    "markers": [
+      "missable"
+    ],
     "variantOf": {
       "base": "svu-mk-s-3",
       "confidence": "inferred",
       "source": "fextralife stats match SVU-MK S-3 except range"
     },
-    "mapLocationId": "416605"
+    "mapLocationId": "416605",
+    "questWindow": {
+      "from": "e10-mq02",
+      "to": "e11-mq01"
+    }
   },
   {
     "id": "zubr-19",
@@ -1833,6 +1990,7 @@
     "caliber": "9-19",
     "markers": [],
     "variantOf": null,
-    "mapLocationId": null
+    "mapLocationId": null,
+    "questWindow": null
   }
 ]

@@ -4,11 +4,12 @@ import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
-import { useObtained } from "./useObtained";
+import { isDone, useHideDone, useObtained } from "./useObtained";
 import { WeaponCard } from "./WeaponCard";
 import {
   BASE_WEAPONS,
   CARD_COLUMN_WIDTH_REM,
+  VARIANTS_BY_BASE,
   WEAPONS_PER_TYPE,
   WEAPON_TYPES,
   columnsFor,
@@ -17,10 +18,13 @@ import {
   type Weapon,
 } from "./weapons";
 
+type CardEntry = { weapon: Weapon; variants: Weapon[]; open: number };
+
 export default function App() {
   const { t, i18n } = useTranslation();
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
-  const { obtained, toggle } = useObtained();
+  const { progress, toggle } = useObtained();
+  const [hideDone, setHideDone] = useHideDone();
 
   const language = i18n.resolvedLanguage ?? "en";
 
@@ -44,12 +48,22 @@ export default function App() {
   const rows = table.getRowModel().rows;
 
   const byType = useMemo(() => {
-    const groups = new Map<string, Weapon[]>(
+    const groups = new Map<string, CardEntry[]>(
       WEAPON_TYPES.map((type) => [type, []]),
     );
-    for (const row of rows) groups.get(row.original.type)?.push(row.original);
+    for (const { original: weapon } of rows) {
+      const variants = (VARIANTS_BY_BASE.get(weapon.id) ?? []).filter(
+        (variant) => !hideDone || !isDone(progress, variant.id),
+      );
+      const showBase = !hideDone || !isDone(progress, weapon.id);
+      if (showBase || variants.length > 0) {
+        groups
+          .get(weapon.type)
+          ?.push({ weapon, variants, open: Number(showBase) + variants.length });
+      }
+    }
     return groups;
-  }, [rows]);
+  }, [rows, hideDone, progress]);
 
   const highlighted = useMemo(
     () => new Set(sorting.map((entry) => entry.id)),
@@ -74,14 +88,33 @@ export default function App() {
           <h1 className="font-mono text-sm tracking-[0.25em] text-zone-acid uppercase">
             {t("ui.title")}
           </h1>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-[11px] text-zone-dim">
               {t("ui.obtained", {
-                done: weapons.filter((weapon) => obtained.has(weapon.id))
-                  .length,
+                done: weapons.filter((weapon) =>
+                  progress.obtained.has(weapon.id),
+                ).length,
                 total: weapons.length,
               })}
+              {" · "}
+              {t("ui.missed", {
+                count: weapons.filter((weapon) =>
+                  progress.missed.has(weapon.id),
+                ).length,
+              })}
             </span>
+            <button
+              type="button"
+              aria-pressed={hideDone}
+              onClick={() => setHideDone(!hideDone)}
+              className={`cursor-pointer rounded-sm border px-2 py-0.5 font-mono text-[10px] transition-colors ${
+                hideDone
+                  ? "border-zone-acid bg-zone-acid/10 text-zone-acid"
+                  : "border-zone-line bg-zone-panel text-zone-dim hover:border-zone-dim hover:text-zone-text"
+              }`}
+            >
+              {t("ui.hide-done")}
+            </button>
             <LanguageSwitcher />
           </div>
         </div>
@@ -97,6 +130,7 @@ export default function App() {
       <main className="flex items-start gap-3 overflow-x-auto p-4">
         {WEAPON_TYPES.map((type) => {
           const group = byType.get(type) ?? [];
+          if (hideDone && group.length === 0) return null;
           const columnCount = columnsFor(group.length);
           return (
             <section
@@ -109,15 +143,18 @@ export default function App() {
               <h2 className="flex items-baseline justify-between gap-2 rounded-sm border border-zone-line bg-zone-panel px-2 py-1.5 font-mono text-[11px] tracking-widest text-zone-text uppercase">
                 {t(`types.${type}`)}
                 <span className="text-zone-dim">
-                  {WEAPONS_PER_TYPE.get(type)}
+                  {hideDone
+                    ? group.reduce((sum, entry) => sum + entry.open, 0)
+                    : WEAPONS_PER_TYPE.get(type)}
                 </span>
               </h2>
               <div className="gap-2 pt-2" style={{ columnCount }}>
-                {group.map((weapon) => (
+                {group.map(({ weapon, variants }) => (
                   <WeaponCard
                     key={weapon.id}
                     weapon={weapon}
-                    obtained={obtained}
+                    variants={variants}
+                    progress={progress}
                     highlighted={highlighted}
                     onToggle={toggle}
                   />

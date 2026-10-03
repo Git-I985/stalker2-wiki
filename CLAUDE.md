@@ -16,14 +16,31 @@ Run: `bun dev`. Gates: `bun run build`, `bun run lint`.
   base weapon's `id`, `confidence` is `confirmed` (explicit textual source) or `inferred` (deduced
   from identical Fextralife stats plus naming). This used to live in a separate `variants.json`.
 - `src/i18n/en.json`, `src/i18n/ru.json` — one flat file per language. Keys are lowercase kebab
-  slugs under four prefixes plus the interface: `weapons.vs-vintar`, `types.assault-rifle`,
-  `markers.deluxe`, `calibers.9-19`, `ui.column.rate-of-fire`. They are flat literal strings, not
-  nested paths: `keySeparator` and `nsSeparator` are off in `src/i18n/index.ts`.
+  slugs under six prefixes plus the interface: `weapons.vs-vintar`, `types.assault-rifle`,
+  `markers.deluxe`, `calibers.9-19`, `obtain.whip`, `quests.e05-mq03`, `ui.column.rate-of-fire`.
+  They are flat literal strings, not nested paths: `keySeparator` and `nsSeparator` are off in
+  `src/i18n/index.ts`. `obtain.<id>` is an optional one-or-two-sentence "where and how to get it"
+  note; the card shows it only when the key exists, so weapons without one simply render nothing.
+- `questWindow` in `data.json` is `null`, or `{ from, to }` for a weapon that can only be picked up
+  during one quest or between two (both inclusive). The values are quest slugs from
+  `src/quests.ts`, which lists both story lines in play order: `main` uses the game's journal ids
+  (`E05_MQ03` → `e05-mq03`), `cost-of-hope` uses `coh-` slugs because the DLC ids are unknown.
+  One inner array is one story slot; several ids in it are faction alternatives (or, in the DLC,
+  quests running in parallel). The card shows an hourglass whose popover lists the whole line with
+  the window highlighted. A window is only recorded when a source names its end; openings tied to a
+  side quest (Partner, the Zalissya stashes lost when Zalissya falls) are left `null`.
+
+## Progress
+
+Three localStorage keys: `stalker2-obtained` and `stalker2-missed` (arrays of ids, mutually
+exclusive — marking one clears the other) and `stalker2-hide-done` (`true` hides every obtained or
+missed weapon; a card stays while its base or any variant is still open, and empty type columns
+disappear).
 
 ## Localization
 
-Nothing is identified by name: `variantOf`, `VARIANTS_BY_BASE` and the `stalker2-obtained`
-localStorage key are keyed by `id`, `RARITY_STYLES`, `EDITION_BADGES` and `HIDDEN_TYPES` by marker and type slugs.
+Nothing is identified by name: `variantOf`, `VARIANTS_BY_BASE` and the `stalker2-obtained` /
+`stalker2-missed` localStorage keys are keyed by `id`, `RARITY_STYLES`, `EDITION_BADGES` and `HIDDEN_TYPES` by marker and type slugs.
 Names exist only in the locale files, so switching language never disturbs saved progress.
 `useObtained` maps any leftover name-keyed entries onto ids on read, so progress saved before ids
 existed is not lost.
@@ -82,8 +99,41 @@ or faction decision, so one run cannot collect every option; `endgame` = only re
 the end of the story; `questline` = needs a multi-step chain of quests first, not a single side quest. Tags come from the same
 acquisition write-ups the data was built on: the Russian unique-weapon guide
 (https://steamcommunity.com/sharedfiles/filedetails/?id=3373713511) for the base game, and the
-Cost of Hope guides already listed above for the DLC. 23 of 100 weapons carry at least one tag; all of them are
+Cost of Hope guides already listed above for the DLC. 26 of 100 weapons carry at least one tag; all of them are
 variants, so the highlight lands on the variant row rather than the card outline.
+
+A Russian YouTube walkthrough of unique-weapon locations (screenshots supplied by the user, URL not
+recorded) overrides the Steam guide for the 30 weapons it covers: it is the source of every
+`obtain.<id>` note and of these tag changes — `branch` added to Merc, Sotnyk and Shah's Mate
+(spare Docent), dropped from Unknown Stalker's AR416 (kill Pomor after the reward to keep both);
+`missable` added to Partner and Whip (and to Merc, whose stash vanishes once Scar's group leaves the Rostok depot, per Russian fandom); `questline` added to Clusterfuck and GP37V2, dropped from
+Spitter and Shah's Mate (one side quest each); `endgame` added to Encourage and Beast, since
+"Down Below" (`E14_MQ02`, «Военный крот») is the point of no return, like Sotnyk's.
+Quest names in the notes follow the game: Russian from the s2catalog dump (`sid_journal_*_Name`,
+whose `E08_MQ01` misspells «проишествие»), English matched by quest id on
+https://stalker.fandom.com/wiki/S.T.A.L.K.E.R._2:_Heart_of_Chornobyl_quests; English place names
+come from the dump's `sid_locations_region_*_EnOnly_name` keys and the Game8 unique-weapon list.
+The video places Rat Killer in the Red Forest Monolith infirmary, while the Steam guide and Game8
+put it in Yaniv's Dusty cable tunnel — the note follows the video and is unconfirmed.
+
+## Quest windows
+
+Quest order, ids and routes: the s2catalog dump (`sid_journal_*_Name`, Russian names), the id list
+on https://stalker.fandom.com/wiki/S.T.A.L.K.E.R._2:_Heart_of_Chornobyl_quests (English names), and
+https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/484831 for order and branches. The
+optional King of the Hill (`E03_MQ03`), the side-like `E02_MQ02_C01`/`C03` and the undocumented
+`E09_MQ02` are left out; there is no `E13`. Cost of Hope order comes from the same Game8 page;
+Russian names for its first eight quests are fandom page titles, the rest («В память о павших»,
+«Статус-кво», «Опасный путь», «Дорога к центру бури», «Порох, пот и кровь», «Незваные гости»,
+«Цена чуда») come from
+https://rutab.net/b/games/2026/08/21/vse-osnovnye-i-pobochnye-missii-v-dopolnenii-stalker-2-cost-of-hope.html
+and are not confirmed game strings.
+
+Windows come from the Game8 unique-weapon list and per-weapon pages, fandom (EN and RU) weapon and
+quest pages, and keengamer for the DLC. Merc's end («Рассвет нового дня», when Scar's group leaves
+the depot) rests on the Russian fandom page alone, and Sotnyk's end (leaving the Enerhetyk) is
+inferred from the Down Below route description. Whip's end follows the video and is disputed: Game8
+says only "before leaving the house", Russian fandom has Skif returning to the Doctor later.
 
 ## Known gaps
 

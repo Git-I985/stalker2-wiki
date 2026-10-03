@@ -6,6 +6,11 @@ export type VariantOf = {
   source: string
 }
 
+export type QuestWindow = {
+  from: string
+  to: string
+}
+
 export type Weapon = {
   id: string
   type: string
@@ -20,6 +25,7 @@ export type Weapon = {
   markers: string[]
   variantOf: VariantOf | null
   mapLocationId: string | null
+  questWindow: QuestWindow | null
 }
 
 // JSON widens `confidence` to `string`; the alias keeps the other fields structurally checked.
