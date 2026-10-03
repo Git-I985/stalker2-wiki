@@ -3,6 +3,7 @@ import { QuestWindowButton } from './QuestWindow'
 import { isDone, type Progress, type Status } from './useObtained'
 import {
   NEUTRAL_CARD,
+  NEUTRAL_NOTE,
   RARITY_STYLES,
   badgeStyle,
   isRarity,
@@ -13,6 +14,7 @@ import {
   MAP_LOCATION_URL,
   hasTransparentImage,
   kebab,
+  type Rarity,
   type StatKey,
   type Weapon,
 } from './weapons'
@@ -38,7 +40,7 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
       className={`mb-2 break-inside-avoid rounded-sm border p-2 transition-colors ${cardStyle}`}
     >
       <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
-        <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} />
+        <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />
         <img
           src={weapon.image}
           alt=""
@@ -58,10 +60,13 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
             {t(`weapons.${weapon.id}`)}
           </a>
           <QuestWindowButton weapon={weapon} />
-          <MapLink weapon={weapon} />
         </div>
         <Badges weapon={weapon} />
-        <HowToObtain weapon={weapon} className="mt-1 text-[10px]" />
+        <Location weapon={weapon} className="mt-1 text-[10px]" />
+        <HowToObtain
+          weapon={weapon}
+          className="mt-1 text-[10px] text-zone-dim"
+        />
 
         <dl className="mt-1.5 space-y-0.5 font-mono text-[10px]">
           {STAT_KEYS.map((key) => (
@@ -122,7 +127,7 @@ function VariantRow({
         rarity ? `-ml-1 rounded-xs border-l-2 py-0.5 pr-1 pl-1 ${RARITY_STYLES[rarity].row}` : ''
       }`}
     >
-      <StatusDots id={variant.id} progress={progress} onToggle={onToggle} inline />
+      <StatusDots id={variant.id} progress={progress} onToggle={onToggle} rarity={rarity} inline />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
           <a
@@ -137,7 +142,6 @@ function VariantRow({
             {t(`weapons.${variant.id}`)}
           </a>
           <QuestWindowButton weapon={variant} />
-          <MapLink weapon={variant} />
         </div>
         <Badges weapon={variant} />
         {changes.length > 0 && (
@@ -152,7 +156,11 @@ function VariantRow({
               .join(' · ')}
           </p>
         )}
-        <HowToObtain weapon={variant} className="mt-0.5 text-[9px]" />
+        <Location weapon={variant} className="mt-0.5 text-[9px]" />
+        <HowToObtain
+          weapon={variant}
+          className={`mt-0.5 text-[9px] ${rarity ? RARITY_STYLES[rarity].text : NEUTRAL_NOTE}`}
+        />
       </div>
     </li>
   )
@@ -162,33 +170,41 @@ const STATUS_DOTS: Record<Status, { glyph: string; label: string; on: string; of
   obtained: {
     glyph: '✓',
     label: 'ui.mark-obtained',
-    on: 'border-zone-acid bg-zone-acid text-zone-bg',
-    off: 'hover:border-zone-acid hover:text-zone-acid',
+    on: 'bg-zone-acid text-zone-bg',
+    off: 'text-zone-dim hover:text-zone-acid',
   },
   missed: {
     glyph: '✕',
     label: 'ui.mark-missed',
-    on: 'border-rare-missable bg-rare-missable text-zone-bg',
-    off: 'hover:border-rare-missable hover:text-rare-missable',
+    on: 'bg-rare-missable text-zone-bg',
+    off: 'text-zone-dim hover:text-rare-missable',
   },
 }
+
+const NEUTRAL_GROUP = 'border-zone-dim/60 divide-zone-dim/60 bg-transparent'
 
 function StatusDots({
   id,
   progress,
   onToggle,
+  rarity,
   inline,
 }: {
   id: string
   progress: Progress
   onToggle: Toggle
+  rarity: Rarity | null
   inline?: boolean
 }) {
   const { t } = useTranslation()
+  const scheme = rarity ? RARITY_STYLES[rarity].buttons : null
 
   return (
     <div
-      className={`flex shrink-0 gap-0.5 ${inline ? 'mt-0.5 flex-col' : 'absolute top-0 left-0 z-10'}`}
+      role="group"
+      className={`flex shrink-0 flex-col divide-y self-start overflow-hidden rounded-sm border ${
+        scheme ? scheme.group : NEUTRAL_GROUP
+      } ${inline ? 'mt-0.5' : 'absolute top-0 left-0 z-10'}`}
     >
       {(Object.keys(STATUS_DOTS) as Status[]).map((status) => {
         const dot = STATUS_DOTS[status]
@@ -201,9 +217,9 @@ function StatusDots({
             aria-label={t(dot.label, { name: t(`weapons.${id}`) })}
             title={t(dot.label, { name: t(`weapons.${id}`) })}
             onClick={() => onToggle(id, status)}
-            className={`grid shrink-0 cursor-pointer place-items-center rounded-full border leading-none ${
+            className={`grid shrink-0 cursor-pointer place-items-center leading-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zone-acid ${
               inline ? 'size-4 text-[9px]' : 'size-5 text-[11px]'
-            } ${active ? dot.on : `border-zone-dim/60 bg-zone-bg/70 text-zone-dim/40 ${dot.off}`}`}
+            } ${scheme ? (active ? scheme.active : scheme.idle) : active ? dot.on : dot.off}`}
           >
             {dot.glyph}
           </button>
@@ -213,36 +229,51 @@ function StatusDots({
   )
 }
 
-function MapLink({ weapon }: { weapon: Weapon }) {
-  const { t } = useTranslation()
+function Location({ weapon, className }: { weapon: Weapon; className: string }) {
+  const { t, i18n } = useTranslation()
+  const key = `location.${weapon.id}`
+  const place = i18n.exists(key) ? t(key) : t('ui.location-unknown')
+  const content = (
+    <>
+      <PinIcon />
+      <span>{place}</span>
+    </>
+  )
 
-  if (!weapon.mapLocationId) return null
-
-  const label = t('ui.show-on-map', { name: t(`weapons.${weapon.id}`) })
+  if (!weapon.mapLocationId) {
+    return (
+      <p className={`flex items-start gap-1 leading-snug text-zone-dim ${className}`}>{content}</p>
+    )
+  }
 
   return (
     <a
       href={`${MAP_LOCATION_URL}${weapon.mapLocationId}`}
       target="_blank"
       rel="noreferrer"
-      title={label}
-      aria-label={label}
-      className="shrink-0 text-zone-dim transition-colors hover:text-zone-acid"
+      title={t('ui.show-on-map', { name: t(`weapons.${weapon.id}`) })}
+      className={`flex w-fit items-start gap-1 leading-snug text-zone-dim transition-colors hover:text-zone-acid ${className}`}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-3.5"
-      >
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
+      {content}
     </a>
+  )
+}
+
+function PinIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-px size-3 shrink-0"
+    >
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
   )
 }
 
@@ -272,7 +303,7 @@ function HowToObtain({ weapon, className }: { weapon: Weapon; className: string 
 
   if (!i18n.exists(key)) return null
 
-  return <p className={`leading-snug text-zone-dim ${className}`}>{t(key)}</p>
+  return <p className={`leading-snug ${className}`}>{t(key)}</p>
 }
 
 function StatRow({

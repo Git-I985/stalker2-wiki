@@ -84,7 +84,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-zone-line bg-zone-bg/95 px-4 py-3 backdrop-blur">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <h1 className="font-mono text-sm tracking-[0.25em] text-zone-acid uppercase">
             {t("ui.title")}
           </h1>

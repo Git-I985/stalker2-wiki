@@ -43,6 +43,7 @@
     "weight": 3.21,
     "caliber": "9-39",
     "markers": [
+      "free-pickup",
       "cost-of-hope"
     ],
     "variantOf": {
@@ -97,6 +98,7 @@
     "weight": 4.2,
     "caliber": "5-56-45",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -210,7 +212,9 @@
     "accuracy": 4.5,
     "weight": 4.82,
     "caliber": "308",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "m701-super",
       "confidence": "confirmed",
@@ -570,7 +574,9 @@
     "accuracy": 2.5,
     "weight": 8.7,
     "caliber": "7-62-39",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "rpm-74",
       "confidence": "confirmed",
@@ -662,7 +668,9 @@
     "accuracy": 3.8,
     "weight": 4.2,
     "caliber": "5-45-39",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "grom-s-14",
       "confidence": "confirmed",
@@ -731,6 +739,7 @@
     "weight": 5,
     "caliber": "308",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -769,6 +778,7 @@
     "weight": 4.26,
     "caliber": "5-56-45",
     "markers": [
+      "free-pickup",
       "update-2-0"
     ],
     "variantOf": {
@@ -926,6 +936,7 @@
     "weight": 4.8,
     "caliber": "5-45-39",
     "markers": [
+      "free-pickup",
       "ultimate"
     ],
     "variantOf": {
@@ -1019,6 +1030,7 @@
     "weight": 3.2,
     "caliber": "12-70",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -1041,6 +1053,7 @@
     "weight": 5.3,
     "caliber": "12-70",
     "markers": [
+      "free-pickup",
       "ultimate"
     ],
     "variantOf": {
@@ -1128,6 +1141,7 @@
     "weight": 1.5,
     "caliber": "9-39",
     "markers": [
+      "free-pickup",
       "ultimate"
     ],
     "variantOf": {
@@ -1173,7 +1187,9 @@
     "accuracy": 2.3,
     "weight": 2.15,
     "caliber": "9-19",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "kora-1911",
       "confidence": "confirmed",
@@ -1215,7 +1231,9 @@
     "accuracy": 1.9,
     "weight": 3.2,
     "caliber": "12-70",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "m860-cracker",
       "confidence": "inferred",
@@ -1252,6 +1270,7 @@
     "weight": 0.5,
     "caliber": "9-18",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -1362,6 +1381,7 @@
     "weight": 4.8,
     "caliber": "9-19",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -1434,6 +1454,7 @@
     "weight": 3,
     "caliber": "9-39",
     "markers": [
+      "free-pickup",
       "deluxe"
     ],
     "variantOf": {
@@ -1553,7 +1574,9 @@
     "accuracy": 3.9,
     "weight": 4.9,
     "caliber": "5-56-45",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "ar416",
       "confidence": "inferred",
@@ -1599,7 +1622,9 @@
     "accuracy": 2.5,
     "weight": 3,
     "caliber": "5-45-39",
-    "markers": [],
+    "markers": [
+      "branch"
+    ],
     "variantOf": {
       "base": "akm-74u",
       "confidence": "confirmed",
@@ -1639,7 +1664,9 @@
     "accuracy": 3.6,
     "weight": 2.1,
     "caliber": "9-18",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "buket-s-2",
       "confidence": "inferred",
@@ -1732,7 +1759,9 @@
     "accuracy": 3.4,
     "weight": 6.2,
     "caliber": "12-70",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "ram-2",
       "confidence": "confirmed",
@@ -1784,7 +1813,9 @@
     "accuracy": 3.65,
     "weight": 2.7,
     "caliber": "9-39",
-    "markers": [],
+    "markers": [
+      "free-pickup"
+    ],
     "variantOf": {
       "base": "as-lavina",
       "confidence": "inferred",
@@ -1884,6 +1915,7 @@
     "weight": 2.5,
     "caliber": "9-19",
     "markers": [
+      "free-pickup",
       "ultimate"
     ],
     "variantOf": {
