@@ -9,6 +9,7 @@ export type VariantOf = {
 export type QuestWindow = {
   from: string
   to: string
+  either?: boolean
 }
 
 export type Weapon = {
@@ -50,10 +51,10 @@ export function kebab(key: string) {
 }
 
 const EDITION_BADGES: Record<string, string> = {
-  'cost-of-hope': 'bg-mark-dlc/11 text-mark-dlc',
-  ultimate: 'bg-mark-ultimate/11 text-mark-ultimate',
-  deluxe: 'bg-mark-deluxe/11 text-mark-deluxe',
-  'pre-order': 'bg-mark-preorder/11 text-mark-preorder',
+  'cost-of-hope': 'bg-mark-dlc/15 text-mark-dlc',
+  ultimate: 'bg-mark-ultimate/15 text-mark-ultimate',
+  deluxe: 'bg-mark-deluxe/15 text-mark-deluxe',
+  'pre-order': 'bg-mark-preorder/15 text-mark-preorder',
   'update-2-0': 'bg-mark-update/11 text-mark-update',
 }
 
@@ -68,9 +69,9 @@ export const RARITY_STYLES: Record<
   { card: string; row: string; badge: string; buttons: ButtonGroupStyle }
 > = {
   missable: {
-    card: 'border-t-rare-missable hover:border-rare-missable',
+    card: '[--accent:var(--color-rare-missable)]',
     row: 'border-rare-missable/60 bg-rare-missable/5',
-    badge: 'bg-rare-missable/11 text-rare-missable',
+    badge: 'bg-rare-missable/15 text-rare-missable',
     buttons: {
       group: 'border-rare-missable/50 divide-rare-missable/50 bg-rare-missable/10',
       idle: 'text-rare-missable/80 hover:bg-rare-missable/20 hover:text-rare-missable',
@@ -78,9 +79,9 @@ export const RARITY_STYLES: Record<
     },
   },
   branch: {
-    card: 'border-t-rare-branch hover:border-rare-branch',
+    card: '[--accent:var(--color-rare-branch)]',
     row: 'border-rare-branch/60 bg-rare-branch/5',
-    badge: 'bg-rare-branch/11 text-rare-branch',
+    badge: 'bg-rare-branch/15 text-rare-branch',
     buttons: {
       group: 'border-rare-branch/50 divide-rare-branch/50 bg-rare-branch/10',
       idle: 'text-rare-branch/80 hover:bg-rare-branch/20 hover:text-rare-branch',
@@ -88,7 +89,7 @@ export const RARITY_STYLES: Record<
     },
   },
   endgame: {
-    card: 'border-t-rare-endgame hover:border-rare-endgame',
+    card: '[--accent:var(--color-rare-endgame)]',
     row: 'border-rare-endgame/60 bg-rare-endgame/5',
     badge: 'bg-rare-endgame/11 text-rare-endgame',
     buttons: {
@@ -98,7 +99,7 @@ export const RARITY_STYLES: Record<
     },
   },
   questline: {
-    card: 'border-t-rare-questline hover:border-rare-questline',
+    card: '[--accent:var(--color-rare-questline)]',
     row: 'border-rare-questline/60 bg-rare-questline/5',
     badge: 'bg-rare-questline/11 text-rare-questline',
     buttons: {
@@ -108,7 +109,7 @@ export const RARITY_STYLES: Record<
     },
   },
   'free-pickup': {
-    card: 'border-t-rare-free hover:border-rare-free',
+    card: '[--accent:var(--color-rare-free)]',
     row: 'border-rare-free/60 bg-rare-free/5',
     badge: 'bg-rare-free/11 text-rare-free',
     buttons: {
@@ -119,7 +120,7 @@ export const RARITY_STYLES: Record<
   },
 }
 
-export const NEUTRAL_CARD = 'border-t-zone-acid hover:border-zone-acid'
+export const NEUTRAL_CARD = '[--accent:var(--color-zone-acid)]'
 
 export const VARIANTS_BY_BASE = new Map<string, Weapon[]>()
 for (const weapon of weapons) {
@@ -164,12 +165,6 @@ export const WEAPONS_PER_TYPE = countByType
 
 export const MAP_LOCATION_URL =
   "https://mapgenie.io/stalker-2-heart-of-chornobyl/maps/the-zone?locationIds=";
-
-const TRANSPARENT_IMAGE_HOST = "stalker2.wiki.fextralife.com";
-
-export function hasTransparentImage(weapon: Weapon) {
-  return weapon.image.includes(TRANSPARENT_IMAGE_HOST);
-}
 
 export const CARD_COLUMN_WIDTH_REM = 18.2
 

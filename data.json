@@ -2,7 +2,7 @@
   {
     "id": "akm-74s",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/akm-74s-stalker2.png",
+    "image": "./weapon-images/akm-74s.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485818",
     "damage": 1.2,
     "handiness": 2.2,
@@ -18,7 +18,7 @@
   {
     "id": "akm-74u",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/akm-74u-stalker2.png",
+    "image": "./weapon-images/akm-74u.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485878",
     "damage": 1,
     "handiness": 3.65,
@@ -57,7 +57,7 @@
   {
     "id": "apsb",
     "type": "pistol",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/aspb-stalker2.png",
+    "image": "./weapon-images/apsb.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485887",
     "damage": 1.1,
     "handiness": 3.6,
@@ -73,7 +73,7 @@
   {
     "id": "ar416",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/ar416-stalker2.png",
+    "image": "./weapon-images/ar416.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485880",
     "damage": 0.85,
     "handiness": 2.3,
@@ -112,7 +112,7 @@
   {
     "id": "arev",
     "type": "assault-rifle",
-    "image": "https://img.game8.co/4589836/820310238ddd41cf6ad7567f3c84b1a0.png/show",
+    "image": "./weapon-images/arev.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/616232",
     "damage": 1.8,
     "handiness": 2.3,
@@ -130,7 +130,7 @@
   {
     "id": "as-lavina",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/as_lavina-stalker2.png",
+    "image": "./weapon-images/as-lavina.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485876",
     "damage": 1.1,
     "handiness": 2.8,
@@ -172,7 +172,7 @@
   {
     "id": "boomstick",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/boomstick-stalker2.png",
+    "image": "./weapon-images/boomstick.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485900",
     "damage": 5,
     "handiness": 3.1,
@@ -188,7 +188,7 @@
   {
     "id": "buket-s-2",
     "type": "smg",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/buket_s-2-stalker2.png",
+    "image": "./weapon-images/buket-s-2.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/486174",
     "damage": 1.2,
     "handiness": 3.6,
@@ -342,7 +342,7 @@
   {
     "id": "dnipro",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/dnipro-stalker2.png",
+    "image": "./weapon-images/dnipro.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485877",
     "damage": 1.2,
     "handiness": 2.4,
@@ -400,7 +400,8 @@
     "mapLocationId": null,
     "questWindow": {
       "from": "e16-mq01",
-      "to": "e16-mq03"
+      "to": "e16-mq03",
+      "either": true
     }
   },
   {
@@ -448,7 +449,7 @@
   {
     "id": "fora-221",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/fora-221-stalker2.png",
+    "image": "./weapon-images/fora-221.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485883",
     "damage": 0.9,
     "handiness": 2.4,
@@ -464,7 +465,7 @@
   {
     "id": "fora-230",
     "type": "smg",
-    "image": "https://img.game8.co/4589835/4d08c17e8cb192337b5094efda98983a.png/show",
+    "image": "./weapon-images/fora-230.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/616380",
     "damage": 1.4,
     "handiness": 3.7,
@@ -550,7 +551,7 @@
   {
     "id": "gauss-gun",
     "type": "sniper-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/gauss_gun-stalker2.png",
+    "image": "./weapon-images/gauss-gun.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/486713",
     "damage": 5,
     "handiness": 2,
@@ -588,7 +589,7 @@
   {
     "id": "gp37",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/gp37-stalker2.png",
+    "image": "./weapon-images/gp37.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485882",
     "damage": 0.8,
     "handiness": 2.2,
@@ -626,7 +627,7 @@
   {
     "id": "gp3a",
     "type": "dmr",
-    "image": "https://img.game8.co/4593587/f5e59cc4904c9f46f3464f53d3ce1a11.png/show",
+    "image": "./weapon-images/gp3a.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/616375",
     "damage": 2.6,
     "handiness": 2.2,
@@ -644,7 +645,7 @@
   {
     "id": "grom-s-14",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/grom_s-14-stalker2.png",
+    "image": "./weapon-images/grom-s-14.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485879",
     "damage": 0.9,
     "handiness": 2.2,
@@ -753,7 +754,7 @@
   {
     "id": "integral-a",
     "type": "smg",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/integral-a-stalker2.png",
+    "image": "./weapon-images/integral-a.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485897",
     "damage": 0.7,
     "handiness": 3.1,
@@ -819,7 +820,7 @@
   {
     "id": "kharod",
     "type": "assault-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/kharod-stalker2.png",
+    "image": "./weapon-images/kharod.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485881",
     "damage": 0.9,
     "handiness": 2.3,
@@ -835,7 +836,7 @@
   {
     "id": "kora-1911",
     "type": "pistol",
-    "image": "https://img.game8.co/4498061/fc42821e119df6f6f9dd75b28bf2872d.png/show",
+    "image": "./weapon-images/kora-1911.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/599281",
     "damage": 2.1,
     "handiness": 3.6,
@@ -973,7 +974,7 @@
   {
     "id": "m10-gordon",
     "type": "smg",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/m10_gordon-stalker2.png",
+    "image": "./weapon-images/m10-gordon.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485898",
     "damage": 0.4,
     "handiness": 3.45,
@@ -989,7 +990,7 @@
   {
     "id": "m701-super",
     "type": "sniper-rifle",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/m701_super-stalker2.png",
+    "image": "./weapon-images/m701-super.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485908",
     "damage": 5,
     "handiness": 2,
@@ -1005,7 +1006,7 @@
   {
     "id": "m860-cracker",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/m860_cracker-stalker2.png",
+    "image": "./weapon-images/m860-cracker.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485904",
     "damage": 5,
     "handiness": 2.4,
@@ -1067,7 +1068,7 @@
   {
     "id": "mark-1-emr",
     "type": "dmr",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/mark-1_emr-stalker2.png",
+    "image": "./weapon-images/mark-1-emr.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/486675",
     "damage": 2.7,
     "handiness": 2.2,
@@ -1245,7 +1246,7 @@
   {
     "id": "ptm",
     "type": "pistol",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/ptm-stalker2.png",
+    "image": "./weapon-images/ptm.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485885",
     "damage": 1.6,
     "handiness": 3.9,
@@ -1284,7 +1285,7 @@
   {
     "id": "ram-2",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/ram-2-stalker2.png",
+    "image": "./weapon-images/ram-2.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485902",
     "damage": 5,
     "handiness": 2.6,
@@ -1356,7 +1357,7 @@
   {
     "id": "rhino",
     "type": "pistol",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/rhino-stalker2.png",
+    "image": "./weapon-images/rhino.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485888",
     "damage": 5,
     "handiness": 2.9,
@@ -1395,7 +1396,7 @@
   {
     "id": "rifled-barrel",
     "type": "shotgun",
-    "image": "https://img.game8.co/4594637/0488a2d88ae0491d59ce77692554c118.png/show",
+    "image": "./weapon-images/rifled-barrel.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/616294",
     "damage": 3.5,
     "handiness": 2.1,
@@ -1413,7 +1414,7 @@
   {
     "id": "rpg-7u",
     "type": "launcher",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/stalker-2-rpg-7u.png",
+    "image": "./weapon-images/rpg-7u.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485934",
     "damage": 0.5,
     "handiness": 1.7,
@@ -1429,7 +1430,7 @@
   {
     "id": "rpm-74",
     "type": "machine-gun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/rpm-74-stalker2.png",
+    "image": "./weapon-images/rpm-74.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485993",
     "damage": 1.1,
     "handiness": 1.8,
@@ -1468,7 +1469,7 @@
   {
     "id": "saiga-d-12",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/saiga_d-12-stalker2.png",
+    "image": "./weapon-images/saiga-d-12.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485899",
     "damage": 5,
     "handiness": 2,
@@ -1484,7 +1485,7 @@
   {
     "id": "self-loading-infantry-carbine-sic",
     "type": "dmr",
-    "image": "https://img.game8.co/4593589/003b97d99cf96f5063604b924b2ee085.png/show",
+    "image": "./weapon-images/self-loading-infantry-carbine-sic.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/616251",
     "damage": 2.9,
     "handiness": 2,
@@ -1678,7 +1679,7 @@
   {
     "id": "spsa-14",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/spsa-14-stalker2.png",
+    "image": "./weapon-images/spsa-14.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485903",
     "damage": 5,
     "handiness": 2.3,
@@ -1719,7 +1720,7 @@
   {
     "id": "svdm-2",
     "type": "dmr",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/svdm-2-stalker2.png",
+    "image": "./weapon-images/svdm-2.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485906",
     "damage": 3.5,
     "handiness": 1.8,
@@ -1735,7 +1736,7 @@
   {
     "id": "svu-mk-s-3",
     "type": "dmr",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/svu-mk_s-3-stalker2.png",
+    "image": "./weapon-images/svu-mk-s-3.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/486986",
     "damage": 3.3,
     "handiness": 1.9,
@@ -1773,7 +1774,7 @@
   {
     "id": "three-line-rifle",
     "type": "sniper-rifle",
-    "image": "https://img.game8.co/4498058/fde6867e04a15cefd956dd1ddbf1354b.png/show",
+    "image": "./weapon-images/three-line-rifle.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/599278",
     "damage": 2.1,
     "handiness": 2.4,
@@ -1789,7 +1790,7 @@
   {
     "id": "toz-34",
     "type": "shotgun",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/toz-34-stalker2.png",
+    "image": "./weapon-images/toz-34.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485901",
     "damage": 5,
     "handiness": 2.2,
@@ -1827,7 +1828,7 @@
   {
     "id": "udp-compact",
     "type": "pistol",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/udp_compact-stalker2.png",
+    "image": "./weapon-images/udp-compact.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485889",
     "damage": 1.3,
     "handiness": 3.9,
@@ -1929,7 +1930,7 @@
   {
     "id": "viper-5",
     "type": "smg",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/viper-5-stalker2.png",
+    "image": "./weapon-images/viper-5.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485896",
     "damage": 1,
     "handiness": 3.1,
@@ -1945,7 +1946,7 @@
   {
     "id": "vs-vintar",
     "type": "dmr",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/vs_vintar-stalker2.png",
+    "image": "./weapon-images/vs-vintar.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485907",
     "damage": 1.7,
     "handiness": 2.3,
@@ -2012,7 +2013,7 @@
   {
     "id": "zubr-19",
     "type": "smg",
-    "image": "https://stalker2.wiki.fextralife.com/file/Stalker-2/zubr-19-stalker2.png",
+    "image": "./weapon-images/zubr-19.png",
     "link": "https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/485894",
     "damage": 1.1,
     "handiness": 2.9,

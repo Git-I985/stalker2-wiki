@@ -16,8 +16,8 @@ Run: `bun dev`. Gates: `bun run build`, `bun run lint`.
   base weapon's `id`, `confidence` is `confirmed` (explicit textual source) or `inferred` (deduced
   from identical Fextralife stats plus naming). This used to live in a separate `variants.json`.
 - `src/i18n/en.json`, `src/i18n/ru.json` — one flat file per language. Keys are lowercase kebab
-  slugs under seven prefixes plus the interface: `weapons.vs-vintar`, `types.assault-rifle`,
-  `markers.deluxe`, `calibers.9-19`, `location.whip`, `obtain.whip`, `quests.e05-mq03`,
+  slugs for weapons and the interface: `weapons.vs-vintar`, `types.assault-rifle`,
+  `markers.deluxe`, `calibers.9-19`, `location.whip`, `obtain.whip`,
   `ui.column.rate-of-fire`. They are flat literal strings, not nested paths: `keySeparator` and
   `nsSeparator` are off in `src/i18n/index.ts`.
 - `location.<id>` is where the weapon comes from, without a trailing period: "Region, spot" for a
@@ -28,14 +28,11 @@ Run: `bun dev`. Gates: `bun run build`, `bun run lint`.
   the row's rarity text colour (`RARITY_STYLES[…].text`, else `NEUTRAL_NOTE`) on a variant row. Both are
   optional; a missing `obtain` renders nothing, a missing `location` shows `ui.location-unknown`.
   Every visible weapon has a `location` except Reyka, which no source places.
-- `questWindow` in `data.json` is `null`, or `{ from, to }` for a weapon that can only be picked up
-  during one quest or between two (both inclusive). The values are quest slugs from
-  `src/quests.ts`, which lists both story lines in play order: `main` uses the game's journal ids
-  (`E05_MQ03` → `e05-mq03`), `cost-of-hope` uses `coh-` slugs because the DLC ids are unknown.
-  One inner array is one story slot; several ids in it are faction alternatives (or, in the DLC,
-  quests running in parallel). The card shows an hourglass whose popover lists the whole line with
-  the window highlighted. A window is only recorded when a source names its end; openings tied to a
-  side quest (Partner, the Zalissya stashes lost when Zalissya falls) are left `null`.
+- The hourglass uses `questWindow` in `data.json`. The two IDs reference `src/quests/data.ts`.
+  Equal IDs identify a single mission. Different IDs mark a transition between missions,
+  or two alternative routes when `either` is true. Only the named missions are highlighted.
+  `src/quests.ts` shares line order and numbers between the map and the weapon popover.
+  Numbers include alternate routes and DLC side quests and do not imply a mandatory sequence.
 
 ## Progress
 
@@ -144,22 +141,19 @@ Rifled Barrel a unique SPSA-14, which would close the gap below once a second so
 
 ## Quest windows
 
-Quest order, ids and routes: the s2catalog dump (`sid_journal_*_Name`, Russian names), the id list
-on https://stalker.fandom.com/wiki/S.T.A.L.K.E.R._2:_Heart_of_Chornobyl_quests (English names), and
-https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/484831 for order and branches. The
-optional King of the Hill (`E03_MQ03`), the side-like `E02_MQ02_C01`/`C03` and the undocumented
-`E09_MQ02` are left out; there is no `E13`. Cost of Hope order comes from the same Game8 page;
-Russian names for its first eight quests are fandom page titles, the rest («В память о павших»,
-«Статус-кво», «Опасный путь», «Дорога к центру бури», «Порох, пот и кровь», «Незваные гости»,
-«Цена чуда») come from
-https://rutab.net/b/games/2026/08/21/vse-osnovnye-i-pobochnye-missii-v-dopolnenii-stalker-2-cost-of-hope.html
-and are not confirmed game strings.
-
-Windows come from the Game8 unique-weapon list and per-weapon pages, fandom (EN and RU) weapon and
-quest pages, and keengamer for the DLC. Merc's end («Рассвет нового дня», when Scar's group leaves
-the depot) rests on the Russian fandom page alone, and Sotnyk's end (leaving the Enerhetyk) is
-inferred from the Down Below route description. Whip's end follows the video and is disputed: Game8
-says only "before leaving the house", Russian fandom has Skif returning to the Doctor later.
+The map and weapon panel use the Russian journal names, including the DLC01 entries.
+The panel uses the acquisition notes from the weapon cards in both languages.
+- [PC Gamer](https://www.pcgamer.com/games/fps/stalker-2-unique-weapons-locations/) and
+  [Gamerpillar](https://gamerpillar.com/all-unique-weapons-locations-stalker-2-heart-of-chornobyl/)
+  cover the base game. Merc and Whip have recommended pickup times. Exact disappearance times are uncertain.
+- For Sotnyk, [Prima Games](https://primagames.com/tips/stalker-2-11-best-assault-rifles-and-how-to-get-them)
+  and Gamerpillar place the rifle around the end of Down Below. Pick it up before leaving with Richter
+  on [The Last Wish](https://www.gamepressure.com/stalker-2/the-last-wish/z611776) route.
+- EM-1 drops from Scar on the Ward route or during
+  [Let No One Leave Unsatisfied](https://www.neoseeker.com/stalker-2-heart-of-chornobyl/walkthrough/Let_No_One_Leave_Unsatisfied).
+- [KeenGamer](https://www.keengamer.com/articles/guides/stalker-2-cost-of-hope-all-new-unique-weapon-locations/)
+  and [All Things How](https://allthings.how/stalker-2-cost-of-hope-how-to-get-all-12-unique-weapons/)
+  cover the Cost of Hope branches.
 
 ## Known gaps
 

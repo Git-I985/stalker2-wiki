@@ -17,21 +17,18 @@ type Props = {
 export function SortBar({ buttons, onReset, active, sortLabel, resetLabel }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="font-mono text-[10px] tracking-widest text-zone-dim uppercase">{sortLabel}</span>
+      <span className="mr-1 text-zone-muted">{sortLabel}</span>
       {buttons.map(({ id, label, direction, index, toggle }) => (
         <button
           key={id}
           type="button"
           onClick={toggle}
-          className={`cursor-pointer rounded-sm border px-2 py-1 font-mono text-[11px] transition-colors ${
-            direction
-              ? 'border-zone-acid bg-zone-acid/10 text-zone-acid'
-              : 'border-zone-line bg-zone-panel text-zone-dim hover:border-zone-dim hover:text-zone-text'
-          }`}
+          aria-pressed={!!direction}
+          className="glass-button cursor-pointer px-3 py-1.5"
         >
           {label}
           {direction && (
-            <span className="ml-1.5 text-[10px]">
+            <span className="ml-1.5 text-xs tabular-nums">
               {direction === 'desc' ? '↓' : '↑'}
               {index + 1}
             </span>
@@ -42,7 +39,7 @@ export function SortBar({ buttons, onReset, active, sortLabel, resetLabel }: Pro
         type="button"
         onClick={onReset}
         disabled={!active}
-        className="cursor-pointer rounded-sm px-2 py-1 font-mono text-[11px] text-zone-dim hover:text-zone-text disabled:invisible"
+        className="glass-button cursor-pointer px-3 py-1.5 first-letter:uppercase disabled:invisible"
       >
         {resetLabel}
       </button>

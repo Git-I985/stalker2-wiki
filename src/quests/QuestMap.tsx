@@ -3,7 +3,8 @@ import { Background, BaseEdge, type EdgeProps, Handle, Position, ReactFlow, Reac
 import '@xyflow/react/dist/style.css'
 import './map.css'
 import { quests, references, type Line, type Quest } from './data'
-import { byId, graph, numberOf, positions, regions, groupOf, sections, sideIndex, WIDTH, type Card, type MapNode, type Sign } from './layout'
+import { byId, numberOf, regions, groupOf, sections, sideIndex } from '../quests'
+import { graph, positions, WIDTH, type Card, type MapNode, type Sign } from './layout'
 
 import { useTranslation } from 'react-i18next'
 import { englishName, inEnglish } from './english'
@@ -68,7 +69,7 @@ const QuestNode = memo(function QuestNode({ data: { quest } }: NodeProps<Card>) 
   const checked = done.has(q.id)
   const guide = sections.dlc.find(next => next.after.includes(q.id) && (q.line === 'main' || next.after.some(id => byId.get(id)!.line === 'main')))
   const requirements = q.line === 'main' ? [] : q.after.map(id => byId.get(id)!).filter(p => p.line === 'main')
-  return <article className={`qm-card ${q.line} ${current === q.id ? 'current' : ''}`} style={{ width: WIDTH }}>
+  return <article className={`qm-card glass-panel glass-card ${q.line} ${current === q.id ? 'current' : ''}`} style={{ width: WIDTH }}>
     <Handle type="target" position={Position.Top} id="in" />
     <Handle type="target" position={Position.Right} id="right" />
     <Handle type="source" position={Position.Left} id="left" />
@@ -95,7 +96,7 @@ function SignNode({ data: { region } }: NodeProps<Sign>) {
   const { focus } = useContext(Actions)
   const { t, regionName } = useMapText()
   const local = regions.get(region)!
-  return <div className="qm-sign side">
+  return <div className="glass-panel qm-sign side">
     <Handle type="target" position={Position.Right} id="right" />
     <Handle type="source" position={Position.Left} id="left" />
     <button className="nodrag nopan" onClick={() => focus(local[0])}>
@@ -125,7 +126,7 @@ function Tools({ home }: { home: () => void }) {
   const { t } = useTranslation()
   const { zoomIn, zoomOut, fitView, zoomTo } = useReactFlow()
   const { zoom } = useViewport()
-  return <div className="qm-tools">
+  return <div className="qm-tools glass-panel">
     <button title={t('map.zoomIn')} onClick={() => zoomIn({duration: 160})}><Icon name="plus" /></button>
     <button title={t('map.reset')} onClick={() => zoomTo(1, {duration: 200})}>{Math.round(zoom * 100)}%</button>
     <button title={t('map.zoomOut')} onClick={() => zoomOut({duration: 160})}><Icon name="minus" /></button>
@@ -140,7 +141,7 @@ function Help() {
   const modal = useRef<HTMLDialogElement>(null)
   return <>
     <button className="qm-help" title={t('map.helpTitle')} onClick={() => modal.current?.showModal()}><Icon name="info" size={20} /></button>
-    <dialog ref={modal} className="qm-dialog">
+    <dialog ref={modal} className="glass-panel qm-dialog">
       <button onClick={() => modal.current?.close()} aria-label={t('map.close')}><Icon name="close"/></button>
       <h2 className="card-heading">{t('map.help')}</h2>
       <p className="card-description">{t('map.help1')}</p>
@@ -200,7 +201,7 @@ function Board() {
   return <Actions.Provider value={{focus, toggle, done, current}}>
     <main className="qm">
       <div className="qm-body">
-        <button className="qm-menu" aria-label={t('map.list')} onClick={() => setOpen(true)}><Icon name="menu" size={21}/></button>
+        <button className="glass-panel qm-menu" aria-label={t('map.list')} onClick={() => setOpen(true)}><Icon name="menu" size={21}/></button>
         {open && <button className="qm-scrim" aria-label={t('map.closeList')} onClick={() => setOpen(false)}/>}
         <aside className={open ? 'open' : ''}>
           <div className="qm-search"><Icon name="search"/><input value={query} aria-label={t('map.search')} placeholder={t('map.placeholder')}

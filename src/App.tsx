@@ -116,9 +116,9 @@ function WeaponDatabase() {
 
   return (
     <div className="weapon-database zone-terrain">
-      <div className="weapon-tools">
+      <div className="weapon-tools font-sans text-sm">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[11px] text-zone-dim">
+          <span className="text-zone-muted tabular-nums first-letter:uppercase">
             {t("ui.obtained", {
               done: weapons.filter((weapon) =>
                 progress.obtained.has(weapon.id),
@@ -136,11 +136,7 @@ function WeaponDatabase() {
             type="button"
             aria-pressed={hideDone}
             onClick={() => setHideDone(!hideDone)}
-            className={`cursor-pointer rounded-sm border px-2 py-0.5 font-mono text-[10px] transition-colors ${
-              hideDone
-                ? "border-zone-acid bg-zone-acid/10 text-zone-acid"
-                : "border-zone-line bg-zone-panel text-zone-dim hover:border-zone-dim hover:text-zone-text"
-            }`}
+            className="glass-button cursor-pointer px-3 py-1.5"
           >
             {t("ui.hide-done")}
           </button>
@@ -154,7 +150,7 @@ function WeaponDatabase() {
         />
       </div>
 
-      <main className="flex min-h-0 flex-1 items-start gap-3 overflow-auto p-4">
+      <main className="grid min-h-0 flex-1 grid-flow-col grid-rows-[max-content] auto-cols-max gap-4 overflow-auto scroll-pt-14 px-4 pb-4">
         {WEAPON_TYPES.map((type) => {
           const group = byType.get(type) ?? [];
           if (hideDone && group.length === 0) return null;
@@ -162,23 +158,23 @@ function WeaponDatabase() {
           return (
             <section
               key={type}
-              className="shrink-0"
+              className="pt-4"
               style={{
-                width: `${columnCount * CARD_COLUMN_WIDTH_REM + (columnCount - 1) * 0.5}rem`,
+                width: `${columnCount * CARD_COLUMN_WIDTH_REM + (columnCount - 1) * 0.75}rem`,
               }}
             >
-              <h2 className="flex items-center gap-2 rounded-sm border border-zone-line bg-zone-panel px-2 py-1.5 font-mono text-[11px] tracking-widest text-zone-text uppercase">
-                <svg aria-hidden="true" className="h-5 w-10 shrink-0 text-zone-acid" viewBox="0 0 40 20">
+              <h2 className="glass-panel weapon-column-heading sticky top-2 z-20 flex items-center gap-1.5 rounded-2xl px-2.5 py-2.5 font-sans text-base leading-6 font-semibold tracking-tight text-zone-title">
+                <svg aria-hidden="true" className="h-6 w-12 shrink-0 text-zone-acid" viewBox="0 0 40 20">
                   <use href={`${weaponIcons}#${type}`} />
                 </svg>
                 {t(`types.${type}`)}
-                <span className="ml-auto text-zone-dim">
+                <span className="ml-auto text-[15px] font-normal text-zone-muted tabular-nums">
                   {hideDone
                     ? group.reduce((sum, entry) => sum + entry.open, 0)
                     : WEAPONS_PER_TYPE.get(type)}
                 </span>
               </h2>
-              <div className="gap-2 pt-2" style={{ columnCount }}>
+              <div className="gap-3 pt-3" style={{ columnCount }}>
                 {group.map(({ weapon, variants }) => (
                   <WeaponCard
                     key={weapon.id}

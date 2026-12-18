@@ -1,29 +1,11 @@
 import { MarkerType, type BuiltInEdge, type Edge, type Node } from '@xyflow/react'
-import { quests, type Line, type Quest } from './data'
+import type { Line, Quest } from './data'
+import { groupOf, groups, regions, sections } from '../quests'
 
 export const WIDTH = 432
 export const GAP = 380
 const STEP = WIDTH + 52
-export const colors = { main: '#b7db68', side: '#70c7d9', dlc: '#ffac62' }
-export const byId = new Map(quests.map(q => [q.id, q]))
-export const sections = {
-  main: quests.filter(q => q.line === 'main'),
-  dlc: quests.filter(q => q.line === 'dlc'),
-  side: quests.filter(q => q.line === 'side'),
-}
-function groups<K>(items: Quest[], key: (q: Quest) => K) {
-  const result = new Map<K, Quest[]>()
-  for (const q of items) {
-    const k = key(q)
-    if (!result.has(k)) result.set(k, [])
-    result.get(k)!.push(q)
-  }
-  return result
-}
-export const groupOf = (q: Quest) => q.id.startsWith('supack-') ? 'Stories Untold' : q.region!
-export const regions = groups(sections.side, groupOf)
-export const sideIndex = [...regions.values()].flat()
-export const numberOf = (q: Quest) => String((q.line === 'side' ? sideIndex : sections[q.line]).indexOf(q) + 1).padStart(2, '0')
+export const colors = { main: '#ffd044', side: '#abc9af', dlc: '#ff9645' }
 export type Card = Node<{ quest: Quest }, 'quest'>
 export type Sign = Node<{ region: string }, 'sign'>
 export type MapNode = Card | Sign

@@ -11,12 +11,24 @@ import {
   STAT_MAX,
   differingStats,
   MAP_LOCATION_URL,
-  hasTransparentImage,
   kebab,
   type Rarity,
   type StatKey,
   type Weapon,
 } from './weapons'
+
+const localImages = import.meta.glob<string>('./weapon-images/*.png', {
+  import: 'default',
+  query: '?url',
+  eager: true,
+})
+
+// Fit each mask to its framed inventory render with the same sizing as the image.
+const weaponMasks = import.meta.glob<string>('./weapon-masks/*.svg', {
+  import: 'default',
+  query: '?url&no-inline',
+  eager: true,
+})
 
 type Toggle = (id: string, status: Status) => void
 
@@ -32,26 +44,31 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
   const { t } = useTranslation()
   const done = isDone(progress, weapon.id)
   const rarity = strongestRarity(weapon.markers)
+  const ammoLabel = weapon.caliber === 'batteries' || weapon.caliber === 'pg-7v' ? 'ui.ammo' : 'ui.caliber'
+  const mask = weaponMasks[`./weapon-masks/${weapon.id}.svg`]
   const cardStyle = rarity ? RARITY_STYLES[rarity].card : NEUTRAL_CARD
 
   return (
     <article
-      className={`mb-3 break-inside-avoid rounded-[10px] border border-t-2 border-zone-line-hi bg-zone-panel p-3 shadow-[0_5px_18px_#0004] transition-colors ${cardStyle}`}
+      className={`glass-panel glass-card mb-3 break-inside-avoid p-4 ${cardStyle}`}
     >
       <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
         <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />
-        <img
-          src={weapon.image}
-          alt=""
-          loading="lazy"
-          className={`mx-auto mb-2 aspect-5/2 w-full rounded-md ${hasTransparentImage(weapon) ? "object-cover" : "object-contain"}`}
-        />
+        <div className="weapon-image mb-2">
+          <img
+            src={localImages[weapon.image] ?? weapon.image}
+            alt=""
+            loading="lazy"
+            style={mask ? { mask: `url("${mask}") center / contain no-repeat` } : undefined}
+            className={`aspect-5/2 w-full object-contain ${weapon.type === "pistol" ? "scale-125" : ""}`}
+          />
+        </div>
         <div className="flex items-center gap-1">
           <a
             href={weapon.link}
             target="_blank"
             rel="noreferrer"
-            className={`min-w-0 flex-1 card-heading wrap-anywhere hover:text-zone-acid hover:underline ${
+            className={`min-w-0 flex-1 card-heading wrap-anywhere hover:text-zone-acid ${
               progress.missed.has(weapon.id) ? 'line-through' : ''
             }`}
             title={t(`weapons.${weapon.id}`)}
@@ -61,33 +78,33 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
           <QuestWindowButton weapon={weapon} />
         </div>
         <Badges weapon={weapon} />
-        <Location weapon={weapon} className="mt-2" />
-        <HowToObtain
-          weapon={weapon}
-          className="mt-1.5"
-        />
 
-        <dl className="mt-3 space-y-1 border-t border-zone-line-hi/70 pt-2.5 card-data">
-          {STAT_KEYS.map((key) => (
-            <StatRow key={key} statKey={key} value={weapon[key]} active={highlighted.has(key)} />
-          ))}
-        </dl>
+        <BaseSection title={t('ui.standard-version')}>
+          <Location weapon={weapon} />
+          <HowToObtain weapon={weapon} className="mt-1.5" />
+        </BaseSection>
 
-        <footer className="mt-2 flex justify-between gap-2 card-data text-zone-muted">
-          <span className="truncate" title={t(`calibers.${weapon.caliber}`)}>
-            {t(`calibers.${weapon.caliber}`)}
-          </span>
-          <span className={highlighted.has('weight') ? 'text-zone-acid' : ''}>
-            {weapon.weight} {t('ui.weight-unit')}
-          </span>
-        </footer>
+        <BaseSection title={t('ui.base-stats')}>
+          <dl className="space-y-1 card-data">
+            {STAT_KEYS.map((key) => (
+              <StatRow key={key} statKey={key} value={weapon[key]} active={highlighted.has(key)} />
+            ))}
+          </dl>
+
+          <footer className="mt-2 flex justify-between gap-2 card-data text-zone-muted">
+            <span>{t(ammoLabel, { value: t(`calibers.${weapon.caliber}`) })}</span>
+            <span className={highlighted.has('weight') ? 'text-zone-acid' : ''}>
+              {weapon.weight} {t('ui.weight-unit')}
+            </span>
+          </footer>
+        </BaseSection>
       </div>
 
       {variants.length > 0 && (
         <>
-          <p className="mt-3 mb-2 border-t border-zone-line-hi/70 pt-2.5 card-caption text-zone-muted">
+          <h3 className="mt-4 mb-2 card-caption text-zone-muted">
             {t('ui.variations')}
-          </p>
+          </h3>
           <ul className="space-y-2">
             {variants.map((variant) => (
               <VariantRow
@@ -102,6 +119,15 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
         </>
       )}
     </article>
+  )
+}
+
+function BaseSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-4">
+      <h3 className="mb-2 card-caption text-zone-muted">{title}</h3>
+      <div className="-mx-1.5 rounded-md bg-white/5 p-2">{children}</div>
+    </section>
   )
 }
 
@@ -133,7 +159,7 @@ function VariantRow({
             href={variant.link}
             target="_blank"
             rel="noreferrer"
-            className={`min-w-0 flex-1 text-sm leading-snug font-semibold tracking-tight text-zone-title wrap-anywhere hover:text-zone-acid hover:underline ${
+            className={`min-w-0 flex-1 text-sm leading-snug font-semibold tracking-tight text-zone-title wrap-anywhere hover:text-zone-acid ${
               progress.missed.has(variant.id) ? 'line-through' : ''
             }`}
             title={t(`weapons.${variant.id}`)}
@@ -201,7 +227,7 @@ function StatusDots({
   return (
     <div
       role="group"
-      className={`flex shrink-0 flex-col divide-y self-start overflow-hidden rounded-md border ${
+      className={`flex shrink-0 flex-col divide-y self-start overflow-hidden rounded-full shadow-[var(--glass-button)] border ${
         scheme ? scheme.group : NEUTRAL_GROUP
       } ${inline ? 'mt-0.5' : 'absolute top-0 left-0 z-10'}`}
     >
@@ -228,7 +254,7 @@ function StatusDots({
   )
 }
 
-function Location({ weapon, className }: { weapon: Weapon; className: string }) {
+function Location({ weapon, className = '' }: { weapon: Weapon; className?: string }) {
   const { t, i18n } = useTranslation()
   const key = `location.${weapon.id}`
   const place = i18n.exists(key) ? t(key) : t('ui.location-unknown')
@@ -287,7 +313,7 @@ function Badges({ weapon }: { weapon: Weapon }) {
         <span
           key={marker}
           title={isRarity(marker) ? t(`markers.${marker}.hint`) : undefined}
-          className={`rounded px-1.5 py-0.5 card-tag ${badgeStyle(marker)}`}
+          className={`rounded-full px-2 py-0.5 card-tag ${badgeStyle(marker)}`}
         >
           {t(`markers.${marker}`)}
         </span>
@@ -322,9 +348,9 @@ function StatRow({
         {t(`ui.stat.${kebab(statKey)}`)}
       </dt>
       <dd className="flex flex-1 items-center gap-1.5">
-        <span className="h-1 flex-1 rounded-full bg-zone-line">
+        <span className="h-1.5 flex-1 rounded-full bg-black/50 shadow-[inset_0_1px_2px_#0008,0_1px_#fff3]">
           <span
-            className={`block h-full rounded-full ${active ? 'bg-zone-acid' : 'bg-zone-dim'}`}
+            className={`block h-full rounded-full ${active ? 'bg-zone-acid shadow-[0_0_6px_#fdc91338]' : 'bg-zone-dim'}`}
             style={{ width: `${((value ?? 0) / STAT_MAX) * 100}%` }}
           />
         </span>

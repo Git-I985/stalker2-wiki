@@ -24,6 +24,11 @@ bun run lint    # oxlint
 
 ## Data
 
+Weapon cards pair inventory renders in `src/weapon-images/` with CSS masks in `src/weapon-masks/`.
+The renders come from [Game8](https://game8.co/games/STALKER-2-Heart-of-Chornobyl/archives/484338)
+via each weapon's `link` in `data.json`. The PTM, APSB and UDP Compact renders come from
+[Escorenews](https://escorenews.com/ru/article/64543-luchshie-pistolety-stalker-2-kak-nayti-vse-pistolety-s-t-a-l-k-e-r-2).
+
 `data.json` holds all 100 weapons and is the single source of truth; `variants.json` documents how
 each variant was attributed to its base model. See `CLAUDE.md` for the field reference, the list of
 sources the data was assembled from, and the known gaps.
