@@ -50,11 +50,11 @@ export function kebab(key: string) {
 }
 
 const EDITION_BADGES: Record<string, string> = {
-  'cost-of-hope': 'bg-mark-dlc/15 text-mark-dlc',
-  ultimate: 'bg-mark-ultimate/15 text-mark-ultimate',
-  deluxe: 'bg-mark-deluxe/15 text-mark-deluxe',
-  'pre-order': 'bg-mark-preorder/15 text-mark-preorder',
-  'update-2-0': 'bg-mark-update/15 text-mark-update',
+  'cost-of-hope': 'bg-mark-dlc/11 text-mark-dlc',
+  ultimate: 'bg-mark-ultimate/11 text-mark-ultimate',
+  deluxe: 'bg-mark-deluxe/11 text-mark-deluxe',
+  'pre-order': 'bg-mark-preorder/11 text-mark-preorder',
+  'update-2-0': 'bg-mark-update/11 text-mark-update',
 }
 
 export const RARITY_ORDER = ['missable', 'branch', 'endgame', 'questline', 'free-pickup'] as const
@@ -65,68 +65,61 @@ export type ButtonGroupStyle = { group: string; idle: string; active: string }
 
 export const RARITY_STYLES: Record<
   Rarity,
-  { card: string; row: string; badge: string; text: string; buttons: ButtonGroupStyle }
+  { card: string; row: string; badge: string; buttons: ButtonGroupStyle }
 > = {
   missable: {
-    card: 'border-rare-missable/70 bg-rare-missable/8 hover:border-rare-missable',
-    row: 'border-rare-missable/70 bg-rare-missable/8',
-    badge: 'bg-rare-missable/15 text-rare-missable',
-    text: 'text-rare-missable',
+    card: 'border-t-rare-missable hover:border-rare-missable',
+    row: 'border-rare-missable/60 bg-rare-missable/5',
+    badge: 'bg-rare-missable/11 text-rare-missable',
     buttons: {
       group: 'border-rare-missable/50 divide-rare-missable/50 bg-rare-missable/10',
-      idle: 'text-rare-missable/60 hover:bg-rare-missable/20 hover:text-rare-missable',
+      idle: 'text-rare-missable/80 hover:bg-rare-missable/20 hover:text-rare-missable',
       active: 'bg-rare-missable text-zone-bg',
     },
   },
   branch: {
-    card: 'border-rare-branch/70 bg-rare-branch/8 hover:border-rare-branch',
-    row: 'border-rare-branch/70 bg-rare-branch/8',
-    badge: 'bg-rare-branch/15 text-rare-branch',
-    text: 'text-rare-branch',
+    card: 'border-t-rare-branch hover:border-rare-branch',
+    row: 'border-rare-branch/60 bg-rare-branch/5',
+    badge: 'bg-rare-branch/11 text-rare-branch',
     buttons: {
       group: 'border-rare-branch/50 divide-rare-branch/50 bg-rare-branch/10',
-      idle: 'text-rare-branch/60 hover:bg-rare-branch/20 hover:text-rare-branch',
+      idle: 'text-rare-branch/80 hover:bg-rare-branch/20 hover:text-rare-branch',
       active: 'bg-rare-branch text-zone-bg',
     },
   },
   endgame: {
-    card: 'border-rare-endgame/70 bg-rare-endgame/8 hover:border-rare-endgame',
-    row: 'border-rare-endgame/70 bg-rare-endgame/8',
-    badge: 'bg-rare-endgame/15 text-rare-endgame',
-    text: 'text-rare-endgame',
+    card: 'border-t-rare-endgame hover:border-rare-endgame',
+    row: 'border-rare-endgame/60 bg-rare-endgame/5',
+    badge: 'bg-rare-endgame/11 text-rare-endgame',
     buttons: {
       group: 'border-rare-endgame/50 divide-rare-endgame/50 bg-rare-endgame/10',
-      idle: 'text-rare-endgame/60 hover:bg-rare-endgame/20 hover:text-rare-endgame',
+      idle: 'text-rare-endgame/80 hover:bg-rare-endgame/20 hover:text-rare-endgame',
       active: 'bg-rare-endgame text-zone-bg',
     },
   },
   questline: {
-    card: 'border-rare-questline/70 bg-rare-questline/8 hover:border-rare-questline',
-    row: 'border-rare-questline/70 bg-rare-questline/8',
-    badge: 'bg-rare-questline/15 text-rare-questline',
-    text: 'text-rare-questline',
+    card: 'border-t-rare-questline hover:border-rare-questline',
+    row: 'border-rare-questline/60 bg-rare-questline/5',
+    badge: 'bg-rare-questline/11 text-rare-questline',
     buttons: {
       group: 'border-rare-questline/50 divide-rare-questline/50 bg-rare-questline/10',
-      idle: 'text-rare-questline/60 hover:bg-rare-questline/20 hover:text-rare-questline',
+      idle: 'text-rare-questline/80 hover:bg-rare-questline/20 hover:text-rare-questline',
       active: 'bg-rare-questline text-zone-bg',
     },
   },
   'free-pickup': {
-    card: 'border-rare-free/70 bg-rare-free/8 hover:border-rare-free',
-    row: 'border-rare-free/70 bg-rare-free/8',
-    badge: 'bg-rare-free/15 text-rare-free',
-    text: 'text-rare-free',
+    card: 'border-t-rare-free hover:border-rare-free',
+    row: 'border-rare-free/60 bg-rare-free/5',
+    badge: 'bg-rare-free/11 text-rare-free',
     buttons: {
       group: 'border-rare-free/50 divide-rare-free/50 bg-rare-free/10',
-      idle: 'text-rare-free/60 hover:bg-rare-free/20 hover:text-rare-free',
+      idle: 'text-rare-free/80 hover:bg-rare-free/20 hover:text-rare-free',
       active: 'bg-rare-free text-zone-bg',
     },
   },
 }
 
-export const NEUTRAL_NOTE = 'text-zone-dim'
-
-export const NEUTRAL_CARD = 'border-zone-line bg-zone-panel hover:border-zone-line-hi'
+export const NEUTRAL_CARD = 'border-t-zone-acid hover:border-zone-acid'
 
 export const VARIANTS_BY_BASE = new Map<string, Weapon[]>()
 for (const weapon of weapons) {
@@ -178,7 +171,7 @@ export function hasTransparentImage(weapon: Weapon) {
   return weapon.image.includes(TRANSPARENT_IMAGE_HOST);
 }
 
-export const CARD_COLUMN_WIDTH_REM = 14
+export const CARD_COLUMN_WIDTH_REM = 18.2
 
 export function columnsFor(cardCount: number) {
   return Math.min(3, Math.max(1, Math.ceil(cardCount / 4)))
@@ -194,5 +187,5 @@ export function isRarity(marker: string): marker is Rarity {
 
 export function badgeStyle(marker: string) {
   if (isRarity(marker)) return RARITY_STYLES[marker].badge
-  return EDITION_BADGES[marker] ?? 'bg-zone-dim/15 text-zone-dim'
+  return EDITION_BADGES[marker] ?? 'bg-zone-dim/11 text-zone-dim'
 }

@@ -3,7 +3,6 @@ import { QuestWindowButton } from './QuestWindow'
 import { isDone, type Progress, type Status } from './useObtained'
 import {
   NEUTRAL_CARD,
-  NEUTRAL_NOTE,
   RARITY_STYLES,
   badgeStyle,
   isRarity,
@@ -37,7 +36,7 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
 
   return (
     <article
-      className={`mb-2 break-inside-avoid rounded-sm border p-2 transition-colors ${cardStyle}`}
+      className={`mb-3 break-inside-avoid rounded-[10px] border border-t-2 border-zone-line-hi bg-zone-panel p-3 shadow-[0_5px_18px_#0004] transition-colors ${cardStyle}`}
     >
       <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
         <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />
@@ -45,14 +44,14 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
           src={weapon.image}
           alt=""
           loading="lazy"
-          className={`mx-auto h-20 w-full ${hasTransparentImage(weapon) ? "object-cover" : "object-contain"}`}
+          className={`mx-auto mb-2 aspect-5/2 w-full rounded-md ${hasTransparentImage(weapon) ? "object-cover" : "object-contain"}`}
         />
         <div className="flex items-center gap-1">
           <a
             href={weapon.link}
             target="_blank"
             rel="noreferrer"
-            className={`min-w-0 flex-1 truncate text-[13px] font-semibold text-zone-text hover:text-zone-acid hover:underline ${
+            className={`min-w-0 flex-1 card-heading wrap-anywhere hover:text-zone-acid hover:underline ${
               progress.missed.has(weapon.id) ? 'line-through' : ''
             }`}
             title={t(`weapons.${weapon.id}`)}
@@ -62,19 +61,19 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
           <QuestWindowButton weapon={weapon} />
         </div>
         <Badges weapon={weapon} />
-        <Location weapon={weapon} className="mt-1 text-[10px]" />
+        <Location weapon={weapon} className="mt-2" />
         <HowToObtain
           weapon={weapon}
-          className="mt-1 text-[10px] text-zone-dim"
+          className="mt-1.5"
         />
 
-        <dl className="mt-1.5 space-y-0.5 font-mono text-[10px]">
+        <dl className="mt-3 space-y-1 border-t border-zone-line-hi/70 pt-2.5 card-data">
           {STAT_KEYS.map((key) => (
             <StatRow key={key} statKey={key} value={weapon[key]} active={highlighted.has(key)} />
           ))}
         </dl>
 
-        <footer className="mt-1.5 flex justify-between font-mono text-[10px] text-zone-dim">
+        <footer className="mt-2 flex justify-between gap-2 card-data text-zone-muted">
           <span className="truncate" title={t(`calibers.${weapon.caliber}`)}>
             {t(`calibers.${weapon.caliber}`)}
           </span>
@@ -86,10 +85,10 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
 
       {variants.length > 0 && (
         <>
-          <p className="mt-2 mb-1 font-mono text-[9px] tracking-widest text-zone-dim uppercase">
+          <p className="mt-3 mb-2 border-t border-zone-line-hi/70 pt-2.5 card-caption text-zone-muted">
             {t('ui.variations')}
           </p>
-          <ul className="space-y-1">
+          <ul className="space-y-2">
             {variants.map((variant) => (
               <VariantRow
                 key={variant.id}
@@ -123,8 +122,8 @@ function VariantRow({
 
   return (
     <li
-      className={`flex gap-1.5 transition-opacity ${isDone(progress, variant.id) ? 'opacity-40' : ''} ${
-        rarity ? `-ml-1 rounded-xs border-l-2 py-0.5 pr-1 pl-1 ${RARITY_STYLES[rarity].row}` : ''
+      className={`flex gap-2 transition-opacity ${isDone(progress, variant.id) ? 'opacity-40' : ''} ${
+        rarity ? `-mx-1.5 rounded-md border-l-2 p-1.5 ${RARITY_STYLES[rarity].row}` : ''
       }`}
     >
       <StatusDots id={variant.id} progress={progress} onToggle={onToggle} rarity={rarity} inline />
@@ -134,7 +133,7 @@ function VariantRow({
             href={variant.link}
             target="_blank"
             rel="noreferrer"
-            className={`min-w-0 flex-1 truncate text-[11px] text-zone-text hover:text-zone-acid hover:underline ${
+            className={`min-w-0 flex-1 text-sm leading-snug font-semibold tracking-tight text-zone-title wrap-anywhere hover:text-zone-acid hover:underline ${
               progress.missed.has(variant.id) ? 'line-through' : ''
             }`}
             title={t(`weapons.${variant.id}`)}
@@ -145,7 +144,7 @@ function VariantRow({
         </div>
         <Badges weapon={variant} />
         {changes.length > 0 && (
-          <p className="mt-0.5 font-mono text-[9px] text-zone-dim">
+          <p className="mt-1.5 card-data text-zone-muted">
             {changes
               .map(
                 (change) =>
@@ -156,10 +155,10 @@ function VariantRow({
               .join(' · ')}
           </p>
         )}
-        <Location weapon={variant} className="mt-0.5 text-[9px]" />
+        <Location weapon={variant} className="mt-1.5" />
         <HowToObtain
           weapon={variant}
-          className={`mt-0.5 text-[9px] ${rarity ? RARITY_STYLES[rarity].text : NEUTRAL_NOTE}`}
+          className="mt-1"
         />
       </div>
     </li>
@@ -181,7 +180,7 @@ const STATUS_DOTS: Record<Status, { glyph: string; label: string; on: string; of
   },
 }
 
-const NEUTRAL_GROUP = 'border-zone-dim/60 divide-zone-dim/60 bg-transparent'
+const NEUTRAL_GROUP = 'border-zone-dim/60 divide-zone-dim/50 bg-zone-surface/90'
 
 function StatusDots({
   id,
@@ -202,7 +201,7 @@ function StatusDots({
   return (
     <div
       role="group"
-      className={`flex shrink-0 flex-col divide-y self-start overflow-hidden rounded-sm border ${
+      className={`flex shrink-0 flex-col divide-y self-start overflow-hidden rounded-md border ${
         scheme ? scheme.group : NEUTRAL_GROUP
       } ${inline ? 'mt-0.5' : 'absolute top-0 left-0 z-10'}`}
     >
@@ -218,7 +217,7 @@ function StatusDots({
             title={t(dot.label, { name: t(`weapons.${id}`) })}
             onClick={() => onToggle(id, status)}
             className={`grid shrink-0 cursor-pointer place-items-center leading-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zone-acid ${
-              inline ? 'size-4 text-[9px]' : 'size-5 text-[11px]'
+              inline ? 'size-4.5 text-[10px]' : 'size-5.5 text-xs'
             } ${scheme ? (active ? scheme.active : scheme.idle) : active ? dot.on : dot.off}`}
           >
             {dot.glyph}
@@ -242,7 +241,7 @@ function Location({ weapon, className }: { weapon: Weapon; className: string }) 
 
   if (!weapon.mapLocationId) {
     return (
-      <p className={`flex items-start gap-1 leading-snug text-zone-dim ${className}`}>{content}</p>
+      <p className={`flex items-start gap-1 card-detail ${className}`}>{content}</p>
     )
   }
 
@@ -252,7 +251,7 @@ function Location({ weapon, className }: { weapon: Weapon; className: string }) 
       target="_blank"
       rel="noreferrer"
       title={t('ui.show-on-map', { name: t(`weapons.${weapon.id}`) })}
-      className={`flex w-fit items-start gap-1 leading-snug text-zone-dim transition-colors hover:text-zone-acid ${className}`}
+      className={`flex w-fit items-start gap-1 card-detail transition-colors hover:text-zone-acid ${className}`}
     >
       {content}
     </a>
@@ -269,7 +268,7 @@ function PinIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-px size-3 shrink-0"
+      className="mt-0.5 size-3 shrink-0"
     >
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
@@ -283,12 +282,12 @@ function Badges({ weapon }: { weapon: Weapon }) {
   if (!weapon.markers.length) return null
 
   return (
-    <div className="mt-1 flex flex-wrap gap-1">
+    <div className="mt-1.5 flex flex-wrap gap-1">
       {weapon.markers.map((marker) => (
         <span
           key={marker}
           title={isRarity(marker) ? t(`markers.${marker}.hint`) : undefined}
-          className={`rounded-xs px-1 py-px text-[9px] font-medium ${badgeStyle(marker)}`}
+          className={`rounded px-1.5 py-0.5 card-tag ${badgeStyle(marker)}`}
         >
           {t(`markers.${marker}`)}
         </span>
@@ -303,7 +302,7 @@ function HowToObtain({ weapon, className }: { weapon: Weapon; className: string 
 
   if (!i18n.exists(key)) return null
 
-  return <p className={`leading-snug ${className}`}>{t(key)}</p>
+  return <p className={`card-description ${className}`}>{t(key)}</p>
 }
 
 function StatRow({
@@ -319,7 +318,7 @@ function StatRow({
 
   return (
     <div className="flex items-center gap-1.5">
-      <dt className="w-7 shrink-0 text-zone-dim" title={t(`ui.column.${kebab(statKey)}`)}>
+      <dt className="w-8 shrink-0 text-zone-muted" title={t(`ui.column.${kebab(statKey)}`)}>
         {t(`ui.stat.${kebab(statKey)}`)}
       </dt>
       <dd className="flex flex-1 items-center gap-1.5">
@@ -329,7 +328,7 @@ function StatRow({
             style={{ width: `${((value ?? 0) / STAT_MAX) * 100}%` }}
           />
         </span>
-        <span className={`w-6 text-right ${active ? 'text-zone-acid' : ''}`}>{value ?? '—'}</span>
+        <span className={`w-[4ch] shrink-0 text-right ${active ? 'text-zone-acid' : ''}`}>{value ?? '—'}</span>
       </dd>
     </div>
   )

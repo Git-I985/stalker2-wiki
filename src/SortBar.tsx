@@ -16,7 +16,7 @@ type Props = {
 
 export function SortBar({ buttons, onReset, active, sortLabel, resetLabel }: Props) {
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       <span className="font-mono text-[10px] tracking-widest text-zone-dim uppercase">{sortLabel}</span>
       {buttons.map(({ id, label, direction, index, toggle }) => (
         <button

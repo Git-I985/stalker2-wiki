@@ -1,26 +1,152 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-zone-bg: #0b0d0b;
-  --color-zone-panel: #141815;
-  --color-zone-line: #2c332d;
-  --color-zone-line-hi: #46524a;
-  --color-zone-text: #c6cfc4;
-  --color-zone-dim: #76837a;
-  --color-zone-acid: #a6cf4a;
-  --color-mark-dlc: #ff6b35;
+@theme static {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Liberation Mono', monospace;
+  --color-zone-surface: #131814;
+  --color-zone-title: #f2f5ee;
+  --color-zone-hover: #202821;
+  --color-zone-bg: #0e1310;
+  --color-zone-panel: #191f1b;
+  --color-zone-line: #303932;
+  --color-zone-line-hi: #444f44;
+  --color-zone-text: #c9d0c8;
+  --color-zone-muted: #aab8ae;
+  --color-zone-dim: #96a39a;
+  --color-zone-acid: #b7db68;
+  --color-mark-dlc: #ffac62;
   --color-mark-ultimate: #f2c14e;
-  --color-mark-deluxe: #e04f4f;
-  --color-mark-preorder: #a97bea;
-  --color-mark-update: #4fa3d9;
-  --color-rare-missable: #ff4d4d;
-  --color-rare-branch: #d98cff;
-  --color-rare-endgame: #ffb03a;
-  --color-rare-questline: #4fd9c1;
-  --color-rare-free: #6273ff;
+  --color-mark-deluxe: #ef9288;
+  --color-mark-preorder: #c7a6eb;
+  --color-mark-update: #70c7d9;
+  --color-rare-missable: #ff9386;
+  --color-rare-branch: #d2aae8;
+  --color-rare-endgame: #edc47d;
+  --color-rare-questline: #83d5bc;
+  --color-rare-free: #8ebbe9;
+}
+
+@layer components {
+  .card-heading {
+    font: 650 23px/1.18 var(--font-sans);
+    letter-spacing: -.025em;
+    color: var(--color-zone-title);
+  }
+  .card-description {
+    font: 14px/1.48 var(--font-sans);
+    color: var(--color-zone-text);
+  }
+  .card-detail {
+    font: 13px/1.45 var(--font-sans);
+    color: var(--color-zone-muted);
+  }
+  .card-tag { font: 12px/1.45 var(--font-sans); }
+  .card-data { font: 12px/1.5 var(--font-mono); }
+  .card-caption {
+    font: bold 11px var(--font-mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
 }
 
 body {
   background-color: var(--color-zone-bg);
   color: var(--color-zone-text);
+}
+
+#root, .weapon-database {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#root { height: 100dvh; }
+.weapon-database { flex: 1; }
+.weapon-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 12px 20px;
+  background: var(--color-zone-surface);
+  border-bottom: 1px solid var(--color-zone-line);
+}
+.site-header {
+  background: var(--color-zone-surface);
+  color: var(--color-zone-text);
+  border-bottom: 1px solid var(--color-zone-line);
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 0 24px;
+  gap: 24px;
+  min-height: 64px;
+}
+.site-brand, .site-header nav, .site-header a, .language-switcher {
+  display: flex;
+  align-items: center;
+}
+.site-brand {
+  color: var(--color-zone-acid);
+  gap: 14px;
+  font: bold 16px var(--font-mono);
+  letter-spacing: .16em;
+  white-space: nowrap;
+}
+.site-brand::after {
+  content: '';
+  width: 1px;
+  height: 20px;
+  background: var(--color-zone-line-hi);
+  margin-left: 6px;
+}
+.site-header nav { gap: 22px; align-self: stretch; }
+.site-header a {
+  align-self: stretch;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 560;
+  padding: 2px 6px 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.site-header a[aria-current] {
+  border-color: var(--color-zone-acid);
+  color: var(--color-zone-title);
+}
+.site-header a:hover, .site-header a[aria-current] svg { color: var(--color-zone-acid); }
+.language-switcher {
+  margin-left: auto;
+  padding: 3px;
+  background: var(--color-zone-bg);
+  border: 1px solid var(--color-zone-line-hi);
+  border-radius: 7px;
+}
+.language-switcher button {
+  cursor: pointer;
+  font: 600 12px var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 6px 11px;
+}
+.language-switcher button:hover { color: var(--color-zone-title); }
+.language-switcher button[aria-pressed=true] {
+  background: color-mix(in srgb, var(--color-zone-acid) 17%, transparent);
+  color: var(--color-zone-acid);
+}
+@media (max-width: 760px) {
+  .site-header { padding: 0 14px; gap: 12px; min-height: 56px; }
+  .site-brand strong, .site-brand::after { display: none; }
+  .site-header nav { gap: 10px; }
+  .site-header a { font-size: 14px; gap: 6px; }
+  .language-switcher button { padding: 6px 8px; }
+}
+@media (max-width: 525px) {
+  .site-header { flex-wrap: wrap; gap: 0; padding-top: 10px; }
+  .site-brand { gap: 8px; font-size: 14px; }
+  .site-brand strong { display: block; }
+  .site-brand svg { width: 26px; }
+  .site-header nav { order: 1; width: 100%; }
+  .site-header a { flex: 1; justify-content: center; padding: 12px 0 10px; font-size: 13px; }
+  .weapon-tools { padding: 10px 12px; }
 }

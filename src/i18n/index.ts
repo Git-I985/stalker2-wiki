@@ -33,12 +33,4 @@ export function rememberLanguage(language: Language) {
   }
 }
 
-function applyDocumentLanguage(language: string) {
-  document.documentElement.lang = language
-  document.title = i18n.t('ui.title')
-}
-
-applyDocumentLanguage(i18n.resolvedLanguage ?? 'en')
-i18n.on('languageChanged', applyDocumentLanguage)
-
 export default i18n

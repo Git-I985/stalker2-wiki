@@ -1,0 +1,128 @@
+.qm {
+  --acid: var(--color-zone-acid);
+  --faint: var(--color-zone-dim);
+  --line: var(--color-zone-line);
+  color: #e5e9e1;
+  background: var(--color-zone-bg);
+  flex: 1; min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font: 14px/1.45 var(--font-sans);
+}
+.qm button, .qm a { cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.qm button:focus-visible, .qm a:focus-visible { outline: 2px solid var(--acid); outline-offset: -2px; }
+.qm .main { --accent: var(--acid) }
+.qm .side { --accent: var(--color-mark-update) }
+.qm .dlc { --accent: var(--color-mark-dlc) }
+.qm svg { flex: none }
+.qm-menu, .qm-scrim { display: none; }
+.qm-body { display: flex; min-height: 0; flex: 1; position: relative; }
+.qm aside {
+  background: var(--color-zone-surface); border-right: 1px solid var(--line); width: 297px;
+  display: flex; flex-direction: column; z-index: 2; flex: none; min-height: 0;
+}
+.qm-search {
+  margin: 20px 16px 16px; border-radius: 6px; border: 1px solid #38433a;
+  background: var(--color-zone-bg); display: flex; align-items: center; gap: 9px;
+  padding: 11px 12px; color: var(--faint);
+}
+.qm-search:focus-within { border-color: #9ebb64; }
+.qm-search input { font: 13px var(--font-sans); outline: none; color: white; width: 100%; }
+.qm-search input::placeholder { color: #8c988e; }
+.qm nav { padding: 0 16px 16px; border-bottom: 1px solid var(--line); }
+.qm nav button, .qm-list button { width: 100%; display: flex; text-align: left; align-items: center; gap: 12px; color: var(--color-zone-text); border-radius: 5px; }
+.qm nav button { padding: 10px 12px; font-weight: 550; }
+.qm nav button svg { color: var(--accent); }
+.qm nav small { margin-left: auto; font: 12px var(--font-mono); color: var(--accent); }
+.qm nav button:hover, .qm-list button:hover { background: var(--color-zone-hover); color: white; }
+.qm nav button[aria-pressed=true], .qm-list button[aria-current=true] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);
+}
+.qm-caption { color: var(--faint); text-transform: uppercase; font: 11px var(--font-mono); letter-spacing: .13em; margin: 20px 24px 12px; }
+.qm-list { overflow: auto; overscroll-behavior: contain; flex: 1; padding: 0 12px 12px; scrollbar-color: #465345 transparent; scrollbar-width: thin; }
+.qm-list button { padding: 9px 12px; font-size: 13px; min-height: 39px; }
+.qm-list button[aria-current=true] { box-shadow: inset 2px 0 var(--accent); }
+.qm-list button span { color: #8b998d; font: 12px var(--font-mono); width: 19px; flex: none; }
+.qm-list button[aria-current=true] span, .qm-list button span svg { color: var(--accent); }
+.qm-list button small { display: block; color: #9aa89d; font-size: 11px; margin-top: 2px; }
+.qm-list p, .qm-list h3 { margin: 12px; color: var(--faint); font-size: 13px; }
+.qm-list h3 { color: var(--color-mark-update); font-weight: 550; }
+.qm-summary { padding: 16px 24px 20px; border-top: 1px solid var(--line); font-size: 13px; color: #bec9bd; }
+.qm-summary b { float: right; color: var(--acid); font: 13px var(--font-mono); }
+.qm-summary progress { display: block; width: 100%; height: 4px; background: #343e34; border: 0; margin-top: 10px; }
+.qm-summary progress::-webkit-progress-bar { background: #343e34; }
+.qm-summary progress::-webkit-progress-value { background: var(--acid); }
+.qm-board {
+  flex: 1; min-width: 0; position: relative; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 25%, #222b207a, transparent 70%), var(--color-zone-bg);
+}
+.qm-board::before {
+  content: ''; pointer-events: none; position: absolute; inset: 0;
+  background: url('./contours.svg') left top / cover; opacity: .44;
+}
+.qm-board .react-flow { --xy-background-color: transparent; --xy-node-boxshadow-hover: none; }
+.qm-board .react-flow__handle { opacity: 0; width: 2px; height: 2px; min-width: 2px; min-height: 2px; }
+.qm-board .react-flow__node { cursor: default; }
+.qm-board .react-flow__attribution { color: #8b978d; background: #101511d6; font-size: 10px; padding: 3px 7px; }
+.qm-card, .qm-sign {
+  position: relative; background: var(--color-zone-panel); border: 1px solid var(--color-zone-line-hi);
+  border-radius: 10px; box-shadow: 0 5px 18px #0004; text-align: left;
+}
+.qm-card { padding: 18px 22px 15px; border-top: 2px solid var(--accent); }
+.qm-card.current {
+  border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent), 0 9px 26px #0005;
+}
+.qm-card:hover { border-color: var(--accent); }
+.qm-card h2, .qm-dialog h2 { margin: 8px 0 9px; }
+.qm-meta, .qm-people, .qm-tags, .qm-sources, .qm-condition, .qm-related { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.qm-meta { color: var(--accent); }
+.qm-meta span { opacity: .78; }
+.qm-done { margin-left: auto; width: 21px; height: 21px; border: 1.5px solid #7d8b7e; border-radius: 50%; display: grid; place-items: center; }
+.qm-done:hover { border-color: var(--accent); background: #43513e; }
+.qm-done[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #161a16; }
+.qm-condition { font-size: 12px; font-weight: 550; color: #e6bf78; margin: 4px 0 8px; }
+.qm-tags { margin: 15px 0 9px; }
+.qm-tags span { display: flex; gap: 4px; align-items: center; padding: 3px 8px; color: #bec9c0; border-radius: 4px; background: #29312b; }
+.qm-tags span:first-child { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.qm-people strong { color: #dae2d9; font-weight: 600; }
+.qm-sources { gap: 6px 15px; border-top: 1px solid #354137; margin-top: 15px; padding-top: 11px; }
+.qm-sources a { color: #a5b6aa; display: inline-flex; gap: 2px; align-items: center; }
+.qm-sources a:hover { color: var(--accent,var(--acid)); text-decoration: underline; }
+.qm-related { color: var(--color-mark-dlc); font-size: 12px; padding-top: 8px; }
+.qm-related:hover { text-decoration: underline; }
+.qm-card.side .qm-related { color: var(--acid); }
+.qm-sign { width: 224px; background: #162628; border-color: #42636a; }
+.qm-sign button { padding: 13px 15px; display: flex; align-items: center; text-align: left; gap: 11px; color: var(--accent); width: 100%; font-size: 12px; }
+.qm-sign:hover { border-color: var(--accent); }
+.qm-sign b { display: block; font-size: 15px; color: #e1ecea; }
+.qm-sign span { flex: 1; }
+.qm-tools {
+  display: flex; align-items: center; background: var(--color-zone-panel); border: 1px solid var(--color-zone-line-hi);
+  border-radius: 8px; position: absolute; bottom: 20px; left: 20px; z-index: 1; box-shadow: 0 3px 14px #0004;
+}
+.qm-tools button { display: grid; place-items: center; min-width: 38px; height: 38px; font: 13px var(--font-mono); border-radius: 6px; }
+.qm-tools button:hover { background: #303a31; color: var(--acid); }
+.qm-tools button:nth-child(4) { border-left: 1px solid #38443b; border-radius: 0; }
+.qm-hint { position: absolute; bottom: 24px; right: 24px; color: #8e9b90; font-size: 12px; pointer-events: none; background: #101612c9; padding: 6px 10px; border-radius: 6px; }
+.qm-hint span { color: #c0cabe; margin-left: 9px; }
+.qm-dialog { margin: auto; width: min(460px, 94vw); border-radius: 12px; border: 1px solid var(--color-zone-line-hi); background: var(--color-zone-panel); padding: 24px; color: #fff; }
+.qm-dialog::backdrop { background: #000a; }
+.qm-dialog button { float: right; padding: 6px; }
+.qm-dialog p { margin: 12px 0; }
+@media(max-width:1120px) { .qm-hint {display:none} }
+@media(max-width:850px) {
+  .qm aside { position: absolute; inset: 0 auto 0 0; width: min(320px, 92vw); display: none; }
+  .qm aside.open { display: flex; }
+  .qm-menu { display: grid; }
+  .qm-scrim { display: block; position: absolute; inset: 0; background: #0007; z-index: 2; }
+  .qm-tools { bottom: 14px; left: 14px; }
+}
+.qm-help, .qm-menu {
+  place-items: center; height: 38px; width: 38px;
+  color: var(--color-zone-text);
+}
+.qm-help { display: grid; }
+.qm .qm-menu { position: absolute; left: 14px; top: 14px; z-index: 1; border-radius: 7px; border: 1px solid var(--color-zone-line-hi); background: var(--color-zone-panel); }
+.qm-help:hover, .qm-menu:hover { color: var(--acid); }
+.qm-dialog { --accent: var(--acid); }

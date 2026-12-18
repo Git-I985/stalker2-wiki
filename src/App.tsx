@@ -1,11 +1,12 @@
 import { useTable, type SortingState } from "@tanstack/react-table";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SiteHeader } from "./SiteHeader";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
 import { isDone, useHideDone, useObtained } from "./useObtained";
 import { WeaponCard } from "./WeaponCard";
+import weaponIcons from "./weapon-types.svg?no-inline";
 import {
   BASE_WEAPONS,
   CARD_COLUMN_WIDTH_REM,
@@ -20,7 +21,39 @@ import {
 
 type CardEntry = { weapon: Weapon; variants: Weapon[]; open: number };
 
+const QuestMap = lazy(() => import("./quests/QuestMap"));
+
+const route = /\/(quests|weapons)(?:\/index\.html|\/)?$/.exec(location.pathname);
+const onMap = route?.[1] === "quests";
+
+// Keep the default page at its own URL, including under a GitHub Pages subpath.
+if (!route) {
+  history.replaceState(null, "", "./weapons" + location.search);
+}
+
 export default function App() {
+  const { t, i18n } = useTranslation();
+  const title = t(onMap ? "ui.quest-map" : "ui.weapons");
+
+  useEffect(() => {
+    document.documentElement.lang = i18n.resolvedLanguage ?? "en";
+    document.title = `S.T.A.L.K.E.R. 2 · ${title}`;
+  }, [title, i18n.resolvedLanguage]);
+
+  return (
+    <>
+      <SiteHeader onMap={onMap} />
+      <h1 className="sr-only">{title}</h1>
+      {onMap ? (
+        <Suspense fallback={<p role="status" className="p-4 font-mono">{t("map.loading")}</p>}>
+          <QuestMap />
+        </Suspense>
+      ) : <WeaponDatabase />}
+    </>
+  );
+}
+
+function WeaponDatabase() {
   const { t, i18n } = useTranslation();
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const { progress, toggle } = useObtained();
@@ -82,41 +115,35 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-zone-line bg-zone-bg/95 px-4 py-3 backdrop-blur">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <h1 className="font-mono text-sm tracking-[0.25em] text-zone-acid uppercase">
-            {t("ui.title")}
-          </h1>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[11px] text-zone-dim">
-              {t("ui.obtained", {
-                done: weapons.filter((weapon) =>
-                  progress.obtained.has(weapon.id),
-                ).length,
-                total: weapons.length,
-              })}
-              {" · "}
-              {t("ui.missed", {
-                count: weapons.filter((weapon) =>
-                  progress.missed.has(weapon.id),
-                ).length,
-              })}
-            </span>
-            <button
-              type="button"
-              aria-pressed={hideDone}
-              onClick={() => setHideDone(!hideDone)}
-              className={`cursor-pointer rounded-sm border px-2 py-0.5 font-mono text-[10px] transition-colors ${
-                hideDone
-                  ? "border-zone-acid bg-zone-acid/10 text-zone-acid"
-                  : "border-zone-line bg-zone-panel text-zone-dim hover:border-zone-dim hover:text-zone-text"
-              }`}
-            >
-              {t("ui.hide-done")}
-            </button>
-            <LanguageSwitcher />
-          </div>
+    <div className="weapon-database">
+      <div className="weapon-tools">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-mono text-[11px] text-zone-dim">
+            {t("ui.obtained", {
+              done: weapons.filter((weapon) =>
+                progress.obtained.has(weapon.id),
+              ).length,
+              total: weapons.length,
+            })}
+            {" · "}
+            {t("ui.missed", {
+              count: weapons.filter((weapon) =>
+                progress.missed.has(weapon.id),
+              ).length,
+            })}
+          </span>
+          <button
+            type="button"
+            aria-pressed={hideDone}
+            onClick={() => setHideDone(!hideDone)}
+            className={`cursor-pointer rounded-sm border px-2 py-0.5 font-mono text-[10px] transition-colors ${
+              hideDone
+                ? "border-zone-acid bg-zone-acid/10 text-zone-acid"
+                : "border-zone-line bg-zone-panel text-zone-dim hover:border-zone-dim hover:text-zone-text"
+            }`}
+          >
+            {t("ui.hide-done")}
+          </button>
         </div>
         <SortBar
           buttons={buttons}
@@ -125,9 +152,9 @@ export default function App() {
           sortLabel={t("ui.sort")}
           resetLabel={t("ui.reset")}
         />
-      </header>
+      </div>
 
-      <main className="flex items-start gap-3 overflow-x-auto p-4">
+      <main className="flex min-h-0 flex-1 items-start gap-3 overflow-auto p-4">
         {WEAPON_TYPES.map((type) => {
           const group = byType.get(type) ?? [];
           if (hideDone && group.length === 0) return null;
@@ -140,9 +167,12 @@ export default function App() {
                 width: `${columnCount * CARD_COLUMN_WIDTH_REM + (columnCount - 1) * 0.5}rem`,
               }}
             >
-              <h2 className="flex items-baseline justify-between gap-2 rounded-sm border border-zone-line bg-zone-panel px-2 py-1.5 font-mono text-[11px] tracking-widest text-zone-text uppercase">
+              <h2 className="flex items-center gap-2 rounded-sm border border-zone-line bg-zone-panel px-2 py-1.5 font-mono text-[11px] tracking-widest text-zone-text uppercase">
+                <svg aria-hidden="true" className="h-5 w-10 shrink-0 text-zone-acid" viewBox="0 0 40 20">
+                  <use href={`${weaponIcons}#${type}`} />
+                </svg>
                 {t(`types.${type}`)}
-                <span className="text-zone-dim">
+                <span className="ml-auto text-zone-dim">
                   {hideDone
                     ? group.reduce((sum, entry) => sum + entry.open, 0)
                     : WEAPONS_PER_TYPE.get(type)}
