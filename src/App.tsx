@@ -115,7 +115,7 @@ function WeaponDatabase() {
   });
 
   return (
-    <div className="weapon-database">
+    <div className="weapon-database zone-terrain">
       <div className="weapon-tools">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-[11px] text-zone-dim">

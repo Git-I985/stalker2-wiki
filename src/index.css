@@ -60,7 +60,25 @@ body {
   min-height: 0;
 }
 #root { height: 100dvh; }
+.zone-terrain {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 25%, #222b207a, transparent 70%), var(--color-zone-bg);
+}
+.zone-terrain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./quests/contours.svg') left top / cover;
+  opacity: .44;
+}
 .weapon-database { flex: 1; }
+.weapon-database main {
+  background-image: radial-gradient(circle, var(--color-zone-line-hi) .8px, transparent 1.4px);
+  background-size: 43px 43px;
+}
 .weapon-tools {
   display: flex;
   flex-wrap: wrap;

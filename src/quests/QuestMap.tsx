@@ -229,7 +229,7 @@ function Board() {
           </div>
           <div className="qm-summary"><span>{t('map.done')}</span><b>{done.size} / {quests.length}</b><progress value={done.size} max={quests.length}/></div>
         </aside>
-        <div className="qm-board" ref={board}>
+        <div className="qm-board zone-terrain" ref={board}>
           <ReactFlow<MapNode> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} nodesDraggable={false} nodesConnectable={false}
             elementsSelectable={false} deleteKeyCode={null} panOnScroll panOnScrollSpeed={.96} zoomOnScroll={false}
             zoomActivationKeyCode={['Meta', 'Control']} minZoom={.018} maxZoom={1.8}
