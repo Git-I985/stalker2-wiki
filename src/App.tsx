@@ -2,6 +2,7 @@ import { useTable, type SortingState } from "@tanstack/react-table";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SiteHeader } from "./SiteHeader";
+import { MarkerFilter } from "./MarkerFilter";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
 import { isDone, useHideDone, useObtained } from "./useObtained";
@@ -11,7 +12,6 @@ import {
   BASE_WEAPONS,
   CARD_COLUMN_WIDTH_REM,
   VARIANTS_BY_BASE,
-  WEAPONS_PER_TYPE,
   WEAPON_TYPES,
   columnsFor,
   kebab,
@@ -19,7 +19,7 @@ import {
   type Weapon,
 } from "./weapons";
 
-type CardEntry = { weapon: Weapon; variants: Weapon[]; open: number };
+type CardEntry = { weapon: Weapon; variants: Weapon[]; showBase: boolean };
 
 const QuestMap = lazy(() => import("./quests/QuestMap"));
 
@@ -58,6 +58,7 @@ function WeaponDatabase() {
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const { progress, toggle } = useObtained();
   const [hideDone, setHideDone] = useHideDone();
+  const [markers, setMarkers] = useState<string[]>([]);
 
   const language = i18n.resolvedLanguage ?? "en";
 
@@ -80,23 +81,36 @@ function WeaponDatabase() {
 
   const rows = table.getRowModel().rows;
 
-  const byType = useMemo(() => {
+  const { byType, markerCounts } = useMemo(() => {
+    const markerCounts = new Map<string, number>();
+    const visible = new Set<string>();
+    for (const weapon of weapons) {
+      const available = !hideDone || !isDone(progress, weapon.id);
+      // Count all available options, even when another marker is selected.
+      for (const marker of weapon.markers) {
+        markerCounts.set(marker, (markerCounts.get(marker) ?? 0) + Number(available));
+      }
+      if (available && (!markers.length || weapon.markers.some((m) => markers.includes(m)))) {
+        visible.add(weapon.id);
+      }
+    }
+
     const groups = new Map<string, CardEntry[]>(
       WEAPON_TYPES.map((type) => [type, []]),
     );
     for (const { original: weapon } of rows) {
       const variants = (VARIANTS_BY_BASE.get(weapon.id) ?? []).filter(
-        (variant) => !hideDone || !isDone(progress, variant.id),
+        (variant) => visible.has(variant.id),
       );
-      const showBase = !hideDone || !isDone(progress, weapon.id);
+      const showBase = visible.has(weapon.id);
       if (showBase || variants.length > 0) {
         groups
           .get(weapon.type)
-          ?.push({ weapon, variants, open: Number(showBase) + variants.length });
+          ?.push({ weapon, variants, showBase });
       }
     }
-    return groups;
-  }, [rows, hideDone, progress]);
+    return { byType: groups, markerCounts };
+  }, [rows, hideDone, progress, markers]);
 
   const highlighted = useMemo(
     () => new Set(sorting.map((entry) => entry.id)),
@@ -140,6 +154,7 @@ function WeaponDatabase() {
           >
             {t("ui.hide-done")}
           </button>
+          <MarkerFilter counts={markerCounts} selected={markers} onChange={setMarkers} />
         </div>
         <SortBar
           buttons={buttons}
@@ -151,9 +166,12 @@ function WeaponDatabase() {
       </div>
 
       <main className="grid min-h-0 flex-1 grid-flow-col grid-rows-[max-content] auto-cols-max gap-4 overflow-auto scroll-pt-14 px-4 pb-4">
+        {WEAPON_TYPES.every((type) => !byType.get(type)?.length) && (
+          <p role="status" className="p-4 text-zone-muted">{t("ui.no-matches")}</p>
+        )}
         {WEAPON_TYPES.map((type) => {
           const group = byType.get(type) ?? [];
-          if (hideDone && group.length === 0) return null;
+          if (!group.length) return null;
           const columnCount = columnsFor(group.length);
           return (
             <section
@@ -169,16 +187,15 @@ function WeaponDatabase() {
                 </svg>
                 {t(`types.${type}`)}
                 <span className="ml-auto text-[15px] font-normal text-zone-muted tabular-nums">
-                  {hideDone
-                    ? group.reduce((sum, entry) => sum + entry.open, 0)
-                    : WEAPONS_PER_TYPE.get(type)}
+                  {group.reduce((sum, entry) => sum + Number(entry.showBase) + entry.variants.length, 0)}
                 </span>
               </h2>
               <div className="gap-3 pt-3" style={{ columnCount }}>
-                {group.map(({ weapon, variants }) => (
+                {group.map(({ weapon, variants, showBase }) => (
                   <WeaponCard
                     key={weapon.id}
                     weapon={weapon}
+                    showBase={showBase}
                     variants={variants}
                     progress={progress}
                     highlighted={highlighted}

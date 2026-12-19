@@ -161,8 +161,6 @@ export const WEAPON_TYPES = [...countByType.keys()].sort(
   (a, b) => countByType.get(b)! - countByType.get(a)!,
 )
 
-export const WEAPONS_PER_TYPE = countByType
-
 export const MAP_LOCATION_URL =
   "https://mapgenie.io/stalker-2-heart-of-chornobyl/maps/the-zone?locationIds=";
 

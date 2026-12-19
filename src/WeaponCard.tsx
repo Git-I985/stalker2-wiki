@@ -34,16 +34,17 @@ type Toggle = (id: string, status: Status) => void
 
 type Props = {
   weapon: Weapon
+  showBase: boolean
   variants: readonly Weapon[]
   progress: Progress
   highlighted: ReadonlySet<string>
   onToggle: Toggle
 }
 
-export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }: Props) {
+export function WeaponCard({ weapon, showBase, variants, progress, highlighted, onToggle }: Props) {
   const { t } = useTranslation()
-  const done = isDone(progress, weapon.id)
-  const rarity = strongestRarity(weapon.markers)
+  const done = showBase && isDone(progress, weapon.id)
+  const rarity = showBase ? strongestRarity(weapon.markers) : null
   const ammoLabel = weapon.caliber === 'batteries' || weapon.caliber === 'pg-7v' ? 'ui.ammo' : 'ui.caliber'
   const mask = weaponMasks[`./weapon-masks/${weapon.id}.svg`]
   const cardStyle = rarity ? RARITY_STYLES[rarity].card : NEUTRAL_CARD
@@ -53,7 +54,7 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
       className={`glass-panel glass-card mb-3 break-inside-avoid p-4 ${cardStyle}`}
     >
       <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
-        <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />
+        {showBase && <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />}
         <div className="weapon-image mb-2">
           <img
             src={localImages[weapon.image] ?? weapon.image}
@@ -69,20 +70,23 @@ export function WeaponCard({ weapon, variants, progress, highlighted, onToggle }
             target="_blank"
             rel="noreferrer"
             className={`min-w-0 flex-1 card-heading wrap-anywhere hover:text-zone-acid ${
-              progress.missed.has(weapon.id) ? 'line-through' : ''
+              showBase && progress.missed.has(weapon.id) ? 'line-through' : ''
             }`}
             title={t(`weapons.${weapon.id}`)}
           >
             {t(`weapons.${weapon.id}`)}
           </a>
-          <QuestWindowButton weapon={weapon} />
+          {showBase && <QuestWindowButton weapon={weapon} />}
         </div>
-        <Badges weapon={weapon} />
-
-        <BaseSection title={t('ui.standard-version')}>
-          <Location weapon={weapon} />
-          <HowToObtain weapon={weapon} className="mt-1.5" />
-        </BaseSection>
+        {showBase && (
+          <>
+            <Badges weapon={weapon} />
+            <BaseSection title={t('ui.standard-version')}>
+              <Location weapon={weapon} />
+              <HowToObtain weapon={weapon} className="mt-1.5" />
+            </BaseSection>
+          </>
+        )}
 
         <BaseSection title={t('ui.base-stats')}>
           <dl className="space-y-1 card-data">
