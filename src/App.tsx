@@ -2,7 +2,7 @@ import { useTable, type SortingState } from "@tanstack/react-table";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SiteHeader } from "./SiteHeader";
-import { MarkerFilter } from "./MarkerFilter";
+import { WeaponFilters } from "./WeaponFilters";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
 import { isDone, useHideDone, useObtained } from "./useObtained";
@@ -146,15 +146,13 @@ function WeaponDatabase() {
               ).length,
             })}
           </span>
-          <button
-            type="button"
-            aria-pressed={hideDone}
-            onClick={() => setHideDone(!hideDone)}
-            className="glass-button cursor-pointer px-3 py-1.5"
-          >
-            {t("ui.hide-done")}
-          </button>
-          <MarkerFilter counts={markerCounts} selected={markers} onChange={setMarkers} />
+          <WeaponFilters
+            hideDone={hideDone}
+            onHideDoneChange={setHideDone}
+            counts={markerCounts}
+            selected={markers}
+            onChange={setMarkers}
+          />
         </div>
         <SortBar
           buttons={buttons}

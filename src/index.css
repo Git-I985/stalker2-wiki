@@ -97,7 +97,7 @@
     transition: border-color .15s, color .15s;
   }
   .glass-button[aria-pressed=true], .glass-button[aria-current],
-  .glass-button[data-active=true], .marker-filter:has(:popover-open) .glass-button {
+  .glass-button[data-active=true], .weapon-filters:has(:popover-open) .glass-button {
     color: var(--color-zone-acid);
     border-color: color-mix(in srgb, var(--color-zone-acid) 44%, transparent);
   }
@@ -190,9 +190,9 @@ body {
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--color-zone-line);
 }
-.marker-filter:has(:popover-open) button > svg:last-child { transform: rotate(180deg); }
-.marker-options {
-  --width: min(17rem, 100vw - 24px);
+.weapon-filters:has(:popover-open) button > svg:last-child { transform: rotate(180deg); }
+.weapon-filter-options {
+  --width: min(19rem, 100vw - 24px);
   --y: clamp(8px, var(--top), 100dvh - 200px);
   position: fixed;
   inset: var(--y) auto auto clamp(12px, var(--left), 100vw - var(--width) - 12px);
