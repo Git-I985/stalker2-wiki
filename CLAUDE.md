@@ -28,7 +28,7 @@ Run: `bun dev`. Gates: `bun run build`, `bun run lint`.
   the row's rarity text colour (`RARITY_STYLES[…].text`, else `NEUTRAL_NOTE`) on a variant row. Both are
   optional; a missing `obtain` renders nothing, a missing `location` shows `ui.location-unknown`.
   Every visible weapon has a `location` except Reyka, which no source places.
-- The hourglass uses `questWindow` in `data.json`. The two IDs reference `src/quests/data.ts`.
+- The yellow warning icon uses `questWindow` in `data.json`. The two IDs reference `src/quests/data.ts`.
   Equal IDs identify a single mission. Different IDs mark a transition between missions,
   or two alternative routes when `either` is true. Only the named missions are highlighted.
   `src/quests.ts` shares line order and numbers between the map and the weapon popover.

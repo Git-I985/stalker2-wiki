@@ -54,21 +54,11 @@ export function QuestWindowButton({ weapon }: { weapon: Weapon }) {
           pinned.current = true
           show()
         }}
-        className={`shrink-0 cursor-pointer transition-colors hover:text-zone-acid ${
-          anchor ? 'text-zone-acid' : 'text-zone-dim'
-        }`}
+        className="shrink-0 cursor-pointer text-zone-acid"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="size-3.5"
-        >
-          <path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2" />
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+          <path d="M10.25 3.8a2 2 0 0 1 3.5 0l9 15.2A2 2 0 0 1 21 22H3a2 2 0 0 1-1.75-3Z" />
+          <path d="M12 9v5m0 3.5v.1" stroke="var(--color-zone-bg)" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       </button>
       {anchor &&
