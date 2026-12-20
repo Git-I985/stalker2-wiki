@@ -3,9 +3,11 @@ import en from './i18n/en.json'
 
 const OBTAINED_KEY = 'stalker2-obtained'
 const MISSED_KEY = 'stalker2-missed'
-const HIDE_DONE_KEY = 'stalker2-hide-done'
+const HIDE_OBTAINED_KEY = 'stalker2-hide-obtained'
+const HIDE_MISSED_KEY = 'stalker2-hide-missed'
 
 export type Status = 'obtained' | 'missed'
+export type HiddenStatuses = Record<Status, boolean>
 
 export type Progress = Record<Status, ReadonlySet<string>>
 
@@ -34,11 +36,12 @@ function writeStored(key: string, value: unknown) {
   }
 }
 
-function readFlag(key: string) {
+function readFlag(key: string, fallback = false) {
   try {
-    return localStorage.getItem(key) === 'true'
+    const value = localStorage.getItem(key)
+    return value === null ? fallback : value === 'true'
   } catch {
-    return false
+    return fallback
   }
 }
 
@@ -75,12 +78,19 @@ export function useObtained() {
   return { progress, toggle }
 }
 
-export function useHideDone() {
-  const [hideDone, setHideDone] = useState(() => readFlag(HIDE_DONE_KEY))
+export function useHiddenStatuses() {
+  const [hidden, setHidden] = useState<HiddenStatuses>(() => {
+    const legacy = readFlag('stalker2-hide-done')
+    return {
+      obtained: readFlag(HIDE_OBTAINED_KEY, legacy),
+      missed: readFlag(HIDE_MISSED_KEY, legacy),
+    }
+  })
 
   useEffect(() => {
-    writeStored(HIDE_DONE_KEY, hideDone)
-  }, [hideDone])
+    writeStored(HIDE_OBTAINED_KEY, hidden.obtained)
+    writeStored(HIDE_MISSED_KEY, hidden.missed)
+  }, [hidden])
 
-  return [hideDone, setHideDone] as const
+  return [hidden, setHidden] as const
 }

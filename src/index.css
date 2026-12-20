@@ -201,8 +201,9 @@ body {
   max-height: calc(100dvh - var(--y) - 12px);
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-color: var(--color-zone-line-hi) transparent;
   scrollbar-width: thin;
-  padding: 8px;
+  padding: 0 8px 8px;
   border-radius: 18px;
   color: var(--color-zone-text);
   background: color-mix(in srgb, var(--color-zone-surface) 60%, var(--smoked-glass));

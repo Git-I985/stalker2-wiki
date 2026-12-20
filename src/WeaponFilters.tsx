@@ -1,19 +1,24 @@
 import { useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { HiddenStatuses } from './useObtained'
 import { badgeStyle } from './weapons'
 
 type Props = {
-  hideDone: boolean
-  onHideDoneChange: (hide: boolean) => void
+  hidden: HiddenStatuses
+  onHiddenChange: (hidden: HiddenStatuses) => void
+  matchAll: boolean
+  onMatchAllChange: (all: boolean) => void
   counts: ReadonlyMap<string, number>
   selected: string[]
   onChange: (markers: string[]) => void
 }
 
-export function WeaponFilters({ hideDone, onHideDoneChange, counts, selected, onChange }: Props) {
+export function WeaponFilters({
+  hidden, onHiddenChange, matchAll, onMatchAllChange, counts, selected, onChange,
+}: Props) {
   const { t, i18n } = useTranslation()
   const id = useId()
-  const activeCount = selected.length + Number(hideDone)
+  const activeCount = selected.length + Number(hidden.obtained) + Number(hidden.missed)
   const button = useRef<HTMLButtonElement>(null)
   const label = (marker: string) => t(`markers.${marker}`, { defaultValue: marker })
   const options = [...counts.keys()].sort((a, b) => label(a).localeCompare(label(b), i18n.language))
@@ -54,22 +59,45 @@ export function WeaponFilters({ hideDone, onHideDoneChange, counts, selected, on
           currentTarget.style.setProperty('--top', `${bottom + 8}px`)
         }}
       >
-        <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[13px] hover:bg-zone-hover has-checked:bg-white/5 has-checked:text-zone-acid">
-          <input
-            type="checkbox"
-            className="size-4 shrink-0 cursor-pointer accent-zone-acid [color-scheme:dark]"
-            checked={hideDone}
-            onChange={(event) => onHideDoneChange(event.target.checked)}
-          />
-          {t('ui.hide-done')}
-        </label>
+        <div className="sticky top-0 z-10 -mx-2 bg-zone-surface p-2">
+          <div role="radiogroup" aria-label={t('ui.marker-mode')} className="flex rounded-full border border-zone-line bg-zone-bg p-0.5">
+            {(['or', 'and'] as const).map((mode) => (
+              <label
+                key={mode}
+                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full py-1.5 text-[13px] text-zone-muted hover:text-zone-title has-checked:bg-zone-acid/15 has-checked:text-zone-acid has-focus-visible:outline-2 has-focus-visible:outline-zone-acid"
+              >
+                <input
+                  type="radio"
+                  name={id}
+                  className="sr-only"
+                  checked={matchAll === (mode === 'and')}
+                  onChange={() => onMatchAllChange(mode === 'and')}
+                />
+                {t(`ui.match-${mode}`)}
+                <span className="font-mono text-[11px] font-bold">{mode.toUpperCase()}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        {(['obtained', 'missed'] as const).map((status) => (
+          <label key={status} className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[13px] hover:bg-zone-hover has-checked:bg-white/5 has-checked:text-zone-acid">
+            <input
+              type="checkbox"
+              className="size-4 shrink-0 cursor-pointer accent-zone-acid [color-scheme:dark]"
+              checked={hidden[status]}
+              onChange={(event) => onHiddenChange({ ...hidden, [status]: event.target.checked })}
+            />
+            {t(`ui.hide-${status}`)}
+          </label>
+        ))}
         <div className="mt-1 flex items-center justify-between px-2 py-2 text-[13px] text-zone-muted">
-          {t('ui.any-marker')}
+          {t('ui.markers')}
           <button
             type="button"
-            disabled={!activeCount}
+            disabled={!activeCount && !matchAll}
             onClick={() => {
-              onHideDoneChange(false)
+              onHiddenChange({ obtained: false, missed: false })
+              onMatchAllChange(false)
               onChange([])
             }}
             className="cursor-pointer text-zone-acid hover:text-zone-title disabled:invisible"

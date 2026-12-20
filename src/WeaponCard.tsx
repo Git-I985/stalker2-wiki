@@ -262,6 +262,7 @@ function Location({ weapon, className = '' }: { weapon: Weapon; className?: stri
   const { t, i18n } = useTranslation()
   const key = `location.${weapon.id}`
   const place = i18n.exists(key) ? t(key) : t('ui.location-unknown')
+  const locationClass = `flex items-start gap-1 card-detail text-zone-acid ${className}`
   const content = (
     <>
       <PinIcon />
@@ -270,9 +271,7 @@ function Location({ weapon, className = '' }: { weapon: Weapon; className?: stri
   )
 
   if (!weapon.mapLocationId) {
-    return (
-      <p className={`flex items-start gap-1 card-detail ${className}`}>{content}</p>
-    )
+    return <p className={locationClass}>{content}</p>
   }
 
   return (
@@ -281,7 +280,7 @@ function Location({ weapon, className = '' }: { weapon: Weapon; className?: stri
       target="_blank"
       rel="noreferrer"
       title={t('ui.show-on-map', { name: t(`weapons.${weapon.id}`) })}
-      className={`flex w-fit items-start gap-1 card-detail transition-colors hover:text-zone-acid ${className}`}
+      className={`w-fit ${locationClass}`}
     >
       {content}
     </a>

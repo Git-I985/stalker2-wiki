@@ -5,7 +5,7 @@ import { SiteHeader } from "./SiteHeader";
 import { WeaponFilters } from "./WeaponFilters";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
-import { isDone, useHideDone, useObtained } from "./useObtained";
+import { useHiddenStatuses, useObtained } from "./useObtained";
 import { WeaponCard } from "./WeaponCard";
 import weaponIcons from "./weapon-types.svg?no-inline";
 import {
@@ -57,7 +57,8 @@ function WeaponDatabase() {
   const { t, i18n } = useTranslation();
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const { progress, toggle } = useObtained();
-  const [hideDone, setHideDone] = useHideDone();
+  const [hidden, setHidden] = useHiddenStatuses();
+  const [matchAll, setMatchAll] = useState(false);
   const [markers, setMarkers] = useState<string[]>([]);
 
   const language = i18n.resolvedLanguage ?? "en";
@@ -85,14 +86,17 @@ function WeaponDatabase() {
     const markerCounts = new Map<string, number>();
     const visible = new Set<string>();
     for (const weapon of weapons) {
-      const available = !hideDone || !isDone(progress, weapon.id);
+      const available =
+        !(hidden.obtained && progress.obtained.has(weapon.id)) &&
+        !(hidden.missed && progress.missed.has(weapon.id));
       // Count all available options, even when another marker is selected.
       for (const marker of weapon.markers) {
         markerCounts.set(marker, (markerCounts.get(marker) ?? 0) + Number(available));
       }
-      if (available && (!markers.length || weapon.markers.some((m) => markers.includes(m)))) {
-        visible.add(weapon.id);
-      }
+      if (!available) continue;
+      const hasMarker = (marker: string) => weapon.markers.includes(marker);
+      const matches = matchAll ? markers.every(hasMarker) : markers.some(hasMarker);
+      if (!markers.length || matches) visible.add(weapon.id);
     }
 
     const groups = new Map<string, CardEntry[]>(
@@ -110,7 +114,7 @@ function WeaponDatabase() {
       }
     }
     return { byType: groups, markerCounts };
-  }, [rows, hideDone, progress, markers]);
+  }, [rows, hidden, progress, markers, matchAll]);
 
   const highlighted = useMemo(
     () => new Set(sorting.map((entry) => entry.id)),
@@ -147,8 +151,10 @@ function WeaponDatabase() {
             })}
           </span>
           <WeaponFilters
-            hideDone={hideDone}
-            onHideDoneChange={setHideDone}
+            hidden={hidden}
+            onHiddenChange={setHidden}
+            matchAll={matchAll}
+            onMatchAllChange={setMatchAll}
             counts={markerCounts}
             selected={markers}
             onChange={setMarkers}
