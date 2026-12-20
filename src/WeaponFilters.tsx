@@ -71,7 +71,6 @@ export function WeaponFilters({
                   onChange={() => onMatchAllChange(mode === 'and')}
                 />
                 {t(`ui.match-${mode}`)}
-                <span className="font-mono text-[11px] font-bold">{mode.toUpperCase()}</span>
               </label>
             ))}
           </div>
