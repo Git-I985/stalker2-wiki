@@ -174,6 +174,7 @@ body {
   opacity: .2;
 }
 .weapon-database { flex: 1; }
+.weapon-database main:not([data-status]) .weapon-done { opacity: .4; }
 .weapon-database main {
   background-image: radial-gradient(circle, var(--color-zone-line-hi) .8px, transparent 1.4px);
   background-size: 43px 43px;
@@ -192,7 +193,7 @@ body {
 }
 .weapon-filters:has(:popover-open) button > svg:last-child { transform: rotate(180deg); }
 .weapon-filter-options {
-  --width: min(19rem, 100vw - 24px);
+  --width: min(23rem, 100vw - 24px);
   --y: clamp(8px, var(--top), 100dvh - 200px);
   position: fixed;
   inset: var(--y) auto auto clamp(12px, var(--left), 100vw - var(--width) - 12px);
@@ -208,6 +209,33 @@ body {
   color: var(--color-zone-text);
   background: color-mix(in srgb, var(--color-zone-surface) 60%, var(--smoked-glass));
   box-shadow: var(--glass-button), 0 12px 32px #0007;
+}
+.filter-segments {
+  display: grid;
+  padding: 3px;
+  border: 1px solid var(--color-zone-line);
+  border-radius: 999px;
+  background: var(--color-zone-bg);
+}
+.filter-segments > :is(label, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 4px;
+  border-radius: inherit;
+  font: 500 13px/1.3 var(--font-sans);
+  color: var(--color-zone-muted);
+  cursor: pointer;
+}
+.filter-segments > :hover { color: var(--color-zone-title); }
+.filter-segments > :is([aria-pressed=true], :has(:checked)) {
+  color: var(--color-zone-acid);
+  background: color-mix(in srgb, var(--color-zone-acid) 15%, transparent);
+  box-shadow: var(--glass-button);
+}
+.filter-segments > :is(:focus-visible, :has(:focus-visible)) {
+  outline: 2px solid var(--color-zone-acid);
 }
 .site-header {
   background: linear-gradient(#ffffff09, transparent), var(--glass-fill);

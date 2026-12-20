@@ -1,11 +1,11 @@
 import { useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { HiddenStatuses } from './useObtained'
+import { FILTER_STATUSES, type FilterStatus } from './useObtained'
 import { badgeStyle } from './weapons'
 
 type Props = {
-  hidden: HiddenStatuses
-  onHiddenChange: (hidden: HiddenStatuses) => void
+  status: FilterStatus | null
+  onStatusChange: (status: FilterStatus | null) => void
   matchAll: boolean
   onMatchAllChange: (all: boolean) => void
   counts: ReadonlyMap<string, number>
@@ -14,11 +14,11 @@ type Props = {
 }
 
 export function WeaponFilters({
-  hidden, onHiddenChange, matchAll, onMatchAllChange, counts, selected, onChange,
+  status, onStatusChange, matchAll, onMatchAllChange, counts, selected, onChange,
 }: Props) {
   const { t, i18n } = useTranslation()
   const id = useId()
-  const activeCount = selected.length + Number(hidden.obtained) + Number(hidden.missed)
+  const activeCount = selected.length + Number(status !== null)
   const button = useRef<HTMLButtonElement>(null)
   const label = (marker: string) => t(`markers.${marker}`, { defaultValue: marker })
   const options = [...counts.keys()].sort((a, b) => label(a).localeCompare(label(b), i18n.language))
@@ -59,13 +59,10 @@ export function WeaponFilters({
           currentTarget.style.setProperty('--top', `${bottom + 8}px`)
         }}
       >
-        <div className="sticky top-0 z-10 -mx-2 bg-zone-surface p-2">
-          <div role="radiogroup" aria-label={t('ui.marker-mode')} className="flex rounded-full border border-zone-line bg-zone-bg p-0.5">
+        <div className="sticky top-0 z-10 -mx-2 grid gap-2 bg-zone-surface p-2">
+          <div role="radiogroup" aria-label={t('ui.marker-mode')} className="filter-segments grid-cols-2">
             {(['or', 'and'] as const).map((mode) => (
-              <label
-                key={mode}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full py-1.5 text-[13px] text-zone-muted hover:text-zone-title has-checked:bg-zone-acid/15 has-checked:text-zone-acid has-focus-visible:outline-2 has-focus-visible:outline-zone-acid"
-              >
+              <label key={mode}>
                 <input
                   type="radio"
                   name={id}
@@ -78,25 +75,26 @@ export function WeaponFilters({
               </label>
             ))}
           </div>
+          <div role="group" aria-label={t('ui.weapon-status')} className="filter-segments grid-cols-[1fr_1fr_1.4fr]">
+            {FILTER_STATUSES.map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={status === option}
+                onClick={() => onStatusChange(status === option ? null : option)}
+              >
+                {t(`ui.status-${option}`)}
+              </button>
+            ))}
+          </div>
         </div>
-        {(['obtained', 'missed'] as const).map((status) => (
-          <label key={status} className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[13px] hover:bg-zone-hover has-checked:bg-white/5 has-checked:text-zone-acid">
-            <input
-              type="checkbox"
-              className="size-4 shrink-0 cursor-pointer accent-zone-acid [color-scheme:dark]"
-              checked={hidden[status]}
-              onChange={(event) => onHiddenChange({ ...hidden, [status]: event.target.checked })}
-            />
-            {t(`ui.hide-${status}`)}
-          </label>
-        ))}
         <div className="mt-1 flex items-center justify-between px-2 py-2 text-[13px] text-zone-muted">
           {t('ui.markers')}
           <button
             type="button"
             disabled={!activeCount && !matchAll}
             onClick={() => {
-              onHiddenChange({ obtained: false, missed: false })
+              onStatusChange(null)
               onMatchAllChange(false)
               onChange([])
             }}

@@ -3,11 +3,11 @@ import en from './i18n/en.json'
 
 const OBTAINED_KEY = 'stalker2-obtained'
 const MISSED_KEY = 'stalker2-missed'
-const HIDE_OBTAINED_KEY = 'stalker2-hide-obtained'
-const HIDE_MISSED_KEY = 'stalker2-hide-missed'
+const STATUS_FILTER_KEY = 'stalker2-status-filter'
 
 export type Status = 'obtained' | 'missed'
-export type HiddenStatuses = Record<Status, boolean>
+export const FILTER_STATUSES = ['obtained', 'missed', 'pending'] as const
+export type FilterStatus = (typeof FILTER_STATUSES)[number]
 
 export type Progress = Record<Status, ReadonlySet<string>>
 
@@ -36,17 +36,32 @@ function writeStored(key: string, value: unknown) {
   }
 }
 
-function readFlag(key: string, fallback = false) {
+function readStatusFilter(): FilterStatus | null {
   try {
-    const value = localStorage.getItem(key)
-    return value === null ? fallback : value === 'true'
+    const saved = localStorage.getItem(STATUS_FILTER_KEY)
+    if (saved !== null) {
+      const value = JSON.parse(saved)
+      return FILTER_STATUSES.find((status) => value === status) ?? null
+    }
+
+    // Only hiding both statuses has an equivalent single selection.
+    const legacy = localStorage.getItem('stalker2-hide-done')
+    const hideObtained = (localStorage.getItem('stalker2-hide-obtained') ?? legacy) === 'true'
+    const hideMissed = (localStorage.getItem('stalker2-hide-missed') ?? legacy) === 'true'
+    return hideObtained && hideMissed ? 'pending' : null
   } catch {
-    return fallback
+    return null
   }
 }
 
+export function weaponStatus(progress: Progress, id: string): FilterStatus {
+  if (progress.obtained.has(id)) return 'obtained'
+  if (progress.missed.has(id)) return 'missed'
+  return 'pending'
+}
+
 export function isDone(progress: Progress, id: string) {
-  return progress.obtained.has(id) || progress.missed.has(id)
+  return weaponStatus(progress, id) !== 'pending'
 }
 
 export function useObtained() {
@@ -78,19 +93,12 @@ export function useObtained() {
   return { progress, toggle }
 }
 
-export function useHiddenStatuses() {
-  const [hidden, setHidden] = useState<HiddenStatuses>(() => {
-    const legacy = readFlag('stalker2-hide-done')
-    return {
-      obtained: readFlag(HIDE_OBTAINED_KEY, legacy),
-      missed: readFlag(HIDE_MISSED_KEY, legacy),
-    }
-  })
+export function useStatusFilter() {
+  const [status, setStatus] = useState(readStatusFilter)
 
   useEffect(() => {
-    writeStored(HIDE_OBTAINED_KEY, hidden.obtained)
-    writeStored(HIDE_MISSED_KEY, hidden.missed)
-  }, [hidden])
+    writeStored(STATUS_FILTER_KEY, status)
+  }, [status])
 
-  return [hidden, setHidden] as const
+  return [status, setStatus] as const
 }

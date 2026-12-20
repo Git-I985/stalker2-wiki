@@ -5,7 +5,7 @@ import { SiteHeader } from "./SiteHeader";
 import { WeaponFilters } from "./WeaponFilters";
 import { SortBar, type SortButton } from "./SortBar";
 import { createColumns, DEFAULT_SORTING, features, SORT_IDS } from "./sorting";
-import { useHiddenStatuses, useObtained } from "./useObtained";
+import { useObtained, useStatusFilter, weaponStatus } from "./useObtained";
 import { WeaponCard } from "./WeaponCard";
 import weaponIcons from "./weapon-types.svg?no-inline";
 import {
@@ -57,7 +57,7 @@ function WeaponDatabase() {
   const { t, i18n } = useTranslation();
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const { progress, toggle } = useObtained();
-  const [hidden, setHidden] = useHiddenStatuses();
+  const [statusFilter, setStatusFilter] = useStatusFilter();
   const [matchAll, setMatchAll] = useState(false);
   const [markers, setMarkers] = useState<string[]>([]);
 
@@ -82,13 +82,14 @@ function WeaponDatabase() {
 
   const rows = table.getRowModel().rows;
 
-  const { byType, markerCounts } = useMemo(() => {
+  const { byType, markerCounts, statusCounts } = useMemo(() => {
     const markerCounts = new Map<string, number>();
+    const statusCounts = { obtained: 0, missed: 0, pending: 0 };
     const visible = new Set<string>();
     for (const weapon of weapons) {
-      const available =
-        !(hidden.obtained && progress.obtained.has(weapon.id)) &&
-        !(hidden.missed && progress.missed.has(weapon.id));
+      const status = weaponStatus(progress, weapon.id);
+      statusCounts[status]++;
+      const available = statusFilter === null || statusFilter === status;
       // Count all available options, even when another marker is selected.
       for (const marker of weapon.markers) {
         markerCounts.set(marker, (markerCounts.get(marker) ?? 0) + Number(available));
@@ -113,8 +114,8 @@ function WeaponDatabase() {
           ?.push({ weapon, variants, showBase });
       }
     }
-    return { byType: groups, markerCounts };
-  }, [rows, hidden, progress, markers, matchAll]);
+    return { byType: groups, markerCounts, statusCounts };
+  }, [rows, statusFilter, progress, markers, matchAll]);
 
   const highlighted = useMemo(
     () => new Set(sorting.map((entry) => entry.id)),
@@ -138,21 +139,15 @@ function WeaponDatabase() {
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-zone-muted tabular-nums first-letter:uppercase">
             {t("ui.obtained", {
-              done: weapons.filter((weapon) =>
-                progress.obtained.has(weapon.id),
-              ).length,
+              done: statusCounts.obtained,
               total: weapons.length,
             })}
             {" · "}
-            {t("ui.missed", {
-              count: weapons.filter((weapon) =>
-                progress.missed.has(weapon.id),
-              ).length,
-            })}
+            {t("ui.missed", { count: statusCounts.missed })}
           </span>
           <WeaponFilters
-            hidden={hidden}
-            onHiddenChange={setHidden}
+            status={statusFilter}
+            onStatusChange={setStatusFilter}
             matchAll={matchAll}
             onMatchAllChange={setMatchAll}
             counts={markerCounts}
@@ -169,7 +164,7 @@ function WeaponDatabase() {
         />
       </div>
 
-      <main className="grid min-h-0 flex-1 grid-flow-col grid-rows-[max-content] auto-cols-max gap-4 overflow-auto scroll-pt-14 px-4 pb-4">
+      <main data-status={statusFilter} className="grid min-h-0 flex-1 grid-flow-col grid-rows-[max-content] auto-cols-max gap-4 overflow-auto scroll-pt-14 px-4 pb-4">
         {WEAPON_TYPES.every((type) => !byType.get(type)?.length) && (
           <p role="status" className="p-4 text-zone-muted">{t("ui.no-matches")}</p>
         )}

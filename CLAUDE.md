@@ -37,8 +37,9 @@ Run: `bun dev`. Gates: `bun run build`, `bun run lint`.
 ## Progress
 
 The localStorage keys `stalker2-obtained` and `stalker2-missed` hold mutually exclusive arrays of IDs.
-`stalker2-hide-obtained` and `stalker2-hide-missed` independently hide those statuses. Both default to
-the old `stalker2-hide-done` preference. The any/all mode applies to markers on each individual weapon.
+`stalker2-status-filter` stores one selected status or null to show all. Pending means neither obtained
+nor missed. Previously hiding both statuses selects pending. Other legacy preferences show all.
+The any/all mode applies to markers on each individual weapon.
 A card stays while its base or any variant matches. Empty type columns disappear.
 
 ## Localization

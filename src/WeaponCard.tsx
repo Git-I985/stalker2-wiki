@@ -53,7 +53,7 @@ export function WeaponCard({ weapon, showBase, variants, progress, highlighted, 
     <article
       className={`glass-panel glass-card mb-3 break-inside-avoid p-4 ${cardStyle}`}
     >
-      <div className={`relative transition-opacity ${done ? 'opacity-40' : ''}`}>
+      <div className={`relative transition-opacity ${done ? 'weapon-done' : ''}`}>
         {showBase && <StatusDots id={weapon.id} progress={progress} onToggle={onToggle} rarity={rarity} />}
         <div className="weapon-image mb-2">
           <img
@@ -152,7 +152,7 @@ function VariantRow({
 
   return (
     <li
-      className={`flex gap-2 transition-opacity ${isDone(progress, variant.id) ? 'opacity-40' : ''} ${
+      className={`flex gap-2 transition-opacity ${isDone(progress, variant.id) ? 'weapon-done' : ''} ${
         rarity ? `-mx-1.5 rounded-md border-l-2 p-1.5 ${RARITY_STYLES[rarity].row}` : ''
       }`}
     >
